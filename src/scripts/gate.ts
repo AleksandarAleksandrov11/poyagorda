@@ -13,6 +13,15 @@ const INTRO = [
   'Rapidito, que no tenemos todo el día.',
 ];
 
+/** Intro para quien llega desde el QR de la sudadera de Navidad. */
+const INTRO_SUDADERA = [
+  'Vaya. Otro que pasa de Papá Noel.',
+  'Esto es un acceso restringido. Solo entra gente con huevos. O con ovarios, que aquí no discriminamos.',
+  'Rapidito, que se enfría el turrón.',
+];
+
+const fromShirt = () => document.documentElement.dataset.origen === 'sudadera';
+
 const QUESTIONS: Question[] = [
   {
     key: 'negocio',
@@ -514,10 +523,11 @@ export function initGate() {
     const myRun = run;
     const alive = () => myRun === run;
     startedAt = performance.now();
-    track('gate_start');
+    track('gate_start', fromShirt() ? { origen: 'sudadera' } : undefined);
+    if (fromShirt()) state.answers.origen = 'sudadera';
 
     await print('conectando con el sótano...', 'sys');
-    await printAll(INTRO);
+    await printAll(fromShirt() ? INTRO_SUDADERA : INTRO);
     if (!alive()) return;
 
     // Primera pregunta: decide el camino.
@@ -614,7 +624,7 @@ export function initGate() {
       if (res.ok) {
         const status = res.status || 'subscribed';
         clearControls();
-        track('subscribe', { status });
+        track('subscribe', { status, origen: fromShirt() ? 'sudadera' : 'web' });
         if (opts.withEmail) await print(`Apuntado: ${state.email}`, 'sys');
         await print('Hecho.', 'say');
         await print(
@@ -696,6 +706,9 @@ export function initGate() {
     );
     io.observe(term);
   }
+
+  // La campaña de Navidad avisa cuando el visitante pulsa "Abre la puerta".
+  window.addEventListener('pg:enter', () => setTimeout(start, 700));
 
   // Los botones "Entrar" llevan aquí y arrancan.
   document.querySelectorAll('[data-enter]').forEach((a) =>

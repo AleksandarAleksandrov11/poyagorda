@@ -200,7 +200,7 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 - `TXT _dmarc`: `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com`.
 
 ### Variables de entorno en Vercel
-`NEWSLETTER_PROVIDER=brevo`, `BREVO_API_KEY` (secreta), `BREVO_LIST_ID=3`, `CONFIRM_SECRET` (secreta), `SITE_URL=https://poyagorda.com`. **No** debe estar `BREVO_DOI_TEMPLATE_ID` (la plantilla de doble opt-in nativa de Brevo daba error y se sustituyó por el sistema propio). En Brevo, la restricción de IPs para claves API está **desactivada** (necesario para Vercel).
+`NEWSLETTER_PROVIDER=brevo`, `BREVO_API_KEY` (secreta), `BREVO_LIST_ID=3`, `CONFIRM_SECRET` (secreta), `SITE_URL` (opcional; el código usa www.poyagorda.com). **No** debe estar `BREVO_DOI_TEMPLATE_ID` (la plantilla de doble opt-in nativa de Brevo daba error y se sustituyó por el sistema propio). En Brevo, la restricción de IPs para claves API está **desactivada** (necesario para Vercel).
 
 ---
 
@@ -217,3 +217,22 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 9. Opcional: evitar reenvíos del correo de confirmación al mismo email en pocos minutos.
 10. Más adelante: secuencia de correos de intriga y, hacia el 5.º correo, invitación a contar su negocio con un enlace aparte.
 11. Más adelante: página o web de servicios con contenido para SEO, separada de esta landing.
+
+---
+
+## 9. Campaña de Navidad: sudadera con QR
+
+- **La sudadera:** granate. Delante, la "P." con gorro de Papá Noel, sin el nombre POYAGORDA (el nombre se descubre al escanear). Detrás, Papá Noel señalando un QR: "Papá Noel me ha dicho que **no escanees esto**. Luego no digas que no te avisé."
+- **El QR apunta a** `https://www.poyagorda.com/navidad`. Archivos en `brand/`: `qr-navidad-negro.png` (negro sobre blanco, el recomendado), versiones transparentes en blanco y en negro, y `qr-navidad.svg` para imprenta. El primer QR que mandó el cliente apuntaba a la portada normal y no permitía distinguir las visitas de la sudadera.
+- **Qué ve quien escanea** (`src/components/Navidad.astro`): cuatro pantallas a pantalla completa, con nieve.
+  1. (granate, gorro animado) "¡Pero bueno!" "Te pedí UNA sola cosa. Una. Que no escanearas el puñetero QR. Y es lo primero que haces, cabrón." "Este año te quedas sin regalos." → "Venga, no te enfades".
+  2. (granate) "Aunque, pensándolo bien..." "Este año he contratado a una agencia de marketing para repartir algo más que regalos. Me dijeron que, si te prohibía escanear, acabarías escaneando. Y aquí estás, como un pringado. Lo único que no me termina de convencer es su nombre." → "¿Cómo se llaman?"
+  3. (negro) "Felices fiestas." Logo POYAGORDA. con gorro. "Marketing con huevos." "Ahora entiendes por qué Papá Noel no quería que escanearas. No vendemos sudaderas. Nos dedicamos a que la gente preste atención. Como acabas de hacer tú." → "Quiero conoceros".
+  4. (negro) "Último regalo." "Papá Noel te ha dejado sin nada. Nosotros, igual no." "Estamos cocinando algo gordo. Déjanos tu email y te lo contamos antes que a nadie. Sin carbón, sin spam y sin villancicos." → "Abre la puerta" (lleva a la terminal) o "Paso, sigo sin regalos".
+- Luego, la terminal normal con intro propia: "Vaya. Otro que pasa de Papá Noel." … "Rapidito, que se enfría el turrón." El email se guarda con `origen: sudadera`.
+- También se abre con `?desde=sudadera` en cualquier dirección. La portada normal no cambia. `/navidad` no se indexa y su canónica es la portada.
+- Analítica (si el visitante acepta cookies): eventos `navidad_abre`, `navidad_paso`, `navidad_entrar` y `subscribe` con `origen`.
+
+## 10. Dominio principal
+
+La dirección principal en Vercel es **www.poyagorda.com** (`poyagorda.com` redirige a ella). La canónica, el sitemap y los enlaces de los correos usan www. Si en Vercel hay `SITE_URL=https://poyagorda.com`, el código lo corrige solo a www.
