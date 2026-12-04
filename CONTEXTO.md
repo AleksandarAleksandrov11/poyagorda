@@ -69,7 +69,8 @@ Logo pequeño (aparece al dejar atrás el logo grande), enlace a Instagram y bot
 - Pequeño arriba: "Agencia de marketing." (suena muy profesional a propósito, para contrastar con lo que viene debajo; cambio del 4/12/2026, ya fuera de la fase misteriosa).
 - Logo gigante animado: las letras parpadean como un neón roto, el logo "engorda" (se ensancha) y el punto amarillo cae, rebota y queda latiendo. En ordenador, al pasar el ratón, el logo engorda todavía más (juego con el nombre).
 - "Para montar un negocio hay que tener huevos." / "**Para hacer que destaque, también.**"
-- Botones: "Vamos al lío" (lleva a la terminal) y "Baja, que no muerde".
+- Botón "Vamos al lío": lleva a la linterna (bloque 2). El botón "Entrar" de la cabecera lleva a la terminal.
+- "Baja, que no muerde." abajo del todo de la portada, centrado, con una flechita que bota.
 - "Marketing con huevos" queda al final, en el pie (para no repetir "huevos" arriba).
 - Antes ponía "Marketing con huevos." arriba y "Algo gordo se acerca. Y tú, de momento, estás fuera." (fase misteriosa).
 
@@ -92,7 +93,7 @@ Logo pequeño (aparece al dejar atrás el logo grande), enlace a Instagram y bot
 - Se quitó "No vendemos webs" a propósito: si la auditoría descubre que la web es el problema, no queremos cerrarnos esa puerta.
 
 ### Bloque 3. La puerta (terminal)
-- Titular: "Responde. **Sin mentir, que se te nota.**" y "Responde, déjanos tu email y serás de los primeros en enterarte de qué cojones es esto. Si no, pues nada, sigue con tu vida."
+- Titular: "Responde. **Sin mentir, que se te nota.**" y debajo: "Algún día intentaremos venderte algo. Tampoco vamos a hacernos los santos." / "De momento, nos conformamos con que sepas leer." / "Responde y seguimos por correo. Si no, pues nada, sigue con tu vida."
 - Terminal que escribe sola. Intro: "Vaya. Otro curioso." / "Esto es un acceso restringido. Solo entra gente con huevos. O con ovarios, que aquí no discriminamos." / "Rapidito, que no tenemos todo el día."
 - Primera pregunta: **"¿Tienes un negocio?"**, con tres caminos que acaban todos en el email:
 
