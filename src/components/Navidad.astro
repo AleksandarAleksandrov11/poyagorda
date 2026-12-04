@@ -1,0 +1,824 @@
+---
+/**
+ * Campaña de Navidad (sudadera con QR).
+ * Se abre en /navidad o con ?desde=sudadera. Cuatro pantallas de Papá Noel cabreado
+ * que acaban llevando a la terminal para dejar el email.
+ */
+import { legal, newsletterProcessor, CONSENT_VERSION, navidad } from '../config/site';
+
+interface Props {
+  open?: boolean;
+}
+const { open = false } = Astro.props;
+---
+
+<div
+  class="xmas"
+  data-xmas
+  data-open={open ? 'true' : undefined}
+  data-qr-host={navidad.activa ? navidad.hostQR : undefined}
+  hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Mensaje de Papá Noel">
+  <canvas class="xmas__snow" data-snow aria-hidden="true"></canvas>
+
+  <div class="xmas__top">
+    <span class="xmas__tag">Mensaje de Papá Noel</span>
+    <button type="button" class="xmas__skip" data-xmas-close>Saltar</button>
+  </div>
+
+  <div class="xmas__stage">
+    <!-- 1 -->
+    <section class="xmas__slide is-active" data-slide="0" aria-live="polite">
+      <svg class="xmas__hat" viewBox="0 0 120 90" aria-hidden="true">
+        <path d="M14 70 C 30 26, 70 6, 104 22 C 92 30, 86 44, 84 70 Z" fill="#c8102e" />
+        <rect x="4" y="64" width="92" height="20" rx="10" fill="#f3f2ec" />
+        <circle cx="106" cy="22" r="11" fill="#f3f2ec" />
+      </svg>
+      <p class="xmas__kicker">Un momento.</p>
+      <h2 class="xmas__title">¡Pero bueno!</h2>
+      <p class="xmas__text">
+        Te pedí <strong>UNA</strong> sola cosa. Una.<br />Que no escanearas el puñetero QR.
+      </p>
+      <p class="xmas__text">Y es lo primero que haces, cabrón.</p>
+      <p class="xmas__big">Este año te quedas sin regalos.</p>
+      <button type="button" class="xmas__btn" data-next>Venga, no te enfades</button>
+    </section>
+
+    <!-- 2 -->
+    <section class="xmas__slide" data-slide="1" aria-live="polite">
+      <p class="xmas__kicker">Vale, vale.</p>
+      <h2 class="xmas__title">Aunque, pensándolo bien...</h2>
+      <p class="xmas__text">
+        Este año he contratado a una agencia de marketing para repartir algo más que regalos.
+      </p>
+      <p class="xmas__text">
+        Me dijeron que, si te prohibía escanear, acabarías escaneando. Y aquí estás, como un pringado.
+      </p>
+      <p class="xmas__text">Lo único que no me termina de convencer es su nombre.</p>
+      <button type="button" class="xmas__btn" data-next>¿Cómo se llaman?</button>
+    </section>
+
+    <!-- 3 -->
+    <section class="xmas__slide xmas__slide--dark" data-slide="2" aria-live="polite">
+      <p class="xmas__kicker">Felices fiestas.</p>
+      <div class="xmas__logo" aria-label="POYAGORDA.">
+        <span class="xmas__p-wrap">
+          <svg class="xmas__hat xmas__hat--logo" viewBox="0 0 120 90" aria-hidden="true">
+            <path d="M14 70 C 30 26, 70 6, 104 22 C 92 30, 86 44, 84 70 Z" fill="#c8102e" />
+            <rect x="4" y="64" width="92" height="20" rx="10" fill="#f3f2ec" />
+            <circle cx="106" cy="22" r="11" fill="#f3f2ec" />
+          </svg>
+          POYAGORDA<span class="xmas__dot"></span>
+        </span>
+      </div>
+      <p class="xmas__motto">Marketing con huevos.</p>
+      <p class="xmas__text">Ahora entiendes por qué Papá Noel no quería que escanearas.</p>
+      <p class="xmas__text">
+        No vendemos sudaderas. Nos dedicamos a que la gente preste atención.<br />Como acabas de hacer tú.
+      </p>
+      <button type="button" class="xmas__btn xmas__btn--yellow" data-next>Quiero conoceros</button>
+    </section>
+
+    <!-- 4: el correo, aquí mismo. Sin las preguntas de la web. -->
+    <section class="xmas__slide xmas__slide--dark xmas__slide--form" data-slide="3" aria-live="polite">
+      <div class="xmas__form-wrap" data-form-wrap>
+        <p class="xmas__kicker">Último regalo.</p>
+        <h2 class="xmas__title xmas__title--sm">
+          Papá Noel te ha dejado sin nada.<br /><span class="xmas__y">Nosotros, igual no.</span>
+        </h2>
+        <p class="xmas__text">
+          De vez en cuando contamos historias que no vamos a publicar en Instagram. Déjanos tu email y te las contamos
+          antes que a nadie.
+        </p>
+        <form class="xmas__form" data-xmas-form novalidate data-consent-version={CONSENT_VERSION}>
+          <label class="sr-only" for="xmas-email">Tu email</label>
+          <input
+            id="xmas-email"
+            class="xmas__input"
+            type="email"
+            name="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="254"
+            enterkeyhint="send"
+            placeholder="Tu correo electrónico"
+          />
+          <div class="xmas__hp" aria-hidden="true">
+            <label>Web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <label class="xmas__check">
+            <input type="checkbox" name="consent" />
+            <span>Tengo 14 años o más, he leído la <a href="/privacidad" target="_blank">Política de Privacidad</a>{' '}y las{' '}<a href="/condiciones" target="_blank">Condiciones</a>, y quiero recibir la newsletter de POYAGORDA.</span>
+          </label>
+          <button type="submit" class="xmas__btn xmas__btn--yellow xmas__submit" data-xmas-submit>Quiero mi regalo</button>
+          <p class="xmas__status" data-xmas-status role="alert"></p>
+          <p class="xmas__note">Sin carbón, sin spam y sin villancicos. Dos o tres correos a la semana. Baja cuando quieras.</p>
+          <p class="xmas__legal">
+            <strong>Responsable:</strong>{' '}POYAGORDA (ver <a href="/aviso-legal" target="_blank">Aviso legal</a>).{' '}
+            <strong>Finalidad:</strong>{' '}enviarte la newsletter.{' '}
+            <strong>Legitimación:</strong>{' '}tu consentimiento.{' '}
+            <strong>Destinatarios:</strong>{' '}{newsletterProcessor.name}.{' '}
+            <strong>Derechos:</strong>{' '}en <a href={`mailto:${legal.email}`}>{legal.email}</a>. Más info en la <a href="/privacidad" target="_blank">Política de Privacidad</a>.
+          </p>
+        </form>
+        <button type="button" class="xmas__link" data-xmas-close>Paso, sigo sin regalos</button>
+      </div>
+
+      <div class="xmas__done" data-xmas-done hidden>
+        <p class="xmas__kicker">Hecho.</p>
+        <h2 class="xmas__title" data-done-title>Casi dentro.</h2>
+        <p class="xmas__text" data-done-text>
+          Te acabamos de mandar un correo. Ábrelo y confirma, o ni Papá Noel te salva. Mira en spam, que nos conocemos.
+        </p>
+        <button type="button" class="xmas__btn xmas__btn--yellow" data-xmas-close>Ver qué más hay por aquí</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="xmas__nav">
+    <button type="button" class="xmas__arrow" data-prev aria-label="Anterior">&lsaquo;</button>
+    <div class="xmas__dots" aria-hidden="true">
+      <span class="is-active"></span><span></span><span></span><span></span>
+    </div>
+    <button type="button" class="xmas__arrow" data-next aria-label="Siguiente">&rsaquo;</button>
+  </div>
+</div>
+
+<style>
+  .xmas {
+    --granate: #6e1726;
+    --granate-2: #4d0f1a;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(120% 90% at 50% 0%, var(--granate), var(--granate-2));
+    color: var(--white);
+    transition: background 0.8s ease;
+    overflow: hidden;
+  }
+
+  .xmas[hidden] {
+    display: none;
+  }
+
+  .xmas:focus {
+    outline: none;
+  }
+
+  .xmas.is-dark {
+    background: radial-gradient(120% 90% at 50% 0%, #161616, var(--black));
+  }
+
+  .xmas__snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .xmas__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(14px + env(safe-area-inset-top, 0)) var(--gutter) 0;
+  }
+
+  .xmas__tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(243 242 236 / 0.65);
+  }
+
+  .xmas__skip {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(243 242 236 / 0.65);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .xmas__stage {
+    position: relative;
+    flex: 1;
+    display: grid;
+    overflow-y: auto;
+  }
+
+  .xmas__slide {
+    grid-area: 1 / 1;
+    align-self: center;
+    align-self: safe center;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100% - 2 * var(--gutter), 620px);
+    padding: 24px 0;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px) scale(0.98);
+    transition:
+      opacity 0.45s ease,
+      transform 0.6s var(--ease-out),
+      visibility 0s linear 0.45s;
+  }
+
+  .xmas__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.5s ease 0.1s,
+      transform 0.7s var(--ease-out) 0.1s,
+      visibility 0s;
+  }
+
+  .xmas__hat {
+    width: 96px;
+    margin-bottom: 18px;
+    transform-origin: 20% 90%;
+    animation: hat 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hat {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  .xmas__kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(243 242 236 / 0.6);
+  }
+
+  .xmas__title {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 90%;
+    font-size: clamp(38px, 9vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .xmas__y {
+    color: var(--yellow);
+  }
+
+  .xmas__text {
+    max-width: 460px;
+    margin-top: 18px;
+    font-size: clamp(17px, 2.2vw, 20px);
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.88);
+  }
+
+  .xmas__text strong {
+    color: var(--white);
+    font-weight: 800;
+  }
+
+  .xmas__big {
+    margin-top: 26px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 95%;
+    font-size: clamp(24px, 5.4vw, 36px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .xmas__btn {
+    width: min(100%, 420px);
+    min-height: 54px;
+    margin-top: 32px;
+    padding: 0 22px;
+    border: 1px solid rgb(243 242 236 / 0.85);
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    font-stretch: 110%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .xmas__btn:hover {
+    background: var(--white);
+    color: var(--granate-2);
+    transform: translateY(-2px);
+  }
+
+  .xmas__btn--yellow {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  .xmas__btn--yellow:hover {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .xmas__link {
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(243 242 236 / 0.55);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .xmas__logo {
+    margin-top: 34px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: clamp(40px, 11vw, 92px);
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
+
+  .xmas__p-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .xmas__hat--logo {
+    position: absolute;
+    left: -0.2em;
+    top: -0.52em;
+    width: 0.78em;
+    margin: 0;
+  }
+
+  .xmas__dot {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    margin-left: 0.05em;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0.35em 0.06em rgb(249 222 49 / 0.45);
+  }
+
+  .xmas__motto {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(16px, 3.6vw, 22px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+
+  .xmas__nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 10px 0 calc(18px + env(safe-area-inset-bottom, 0));
+  }
+
+  .xmas__arrow {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .xmas__arrow[disabled] {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  .xmas__dots {
+    display: flex;
+    gap: 10px;
+  }
+
+  .xmas__dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(243 242 236 / 0.3);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .xmas__dots span.is-active {
+    background: var(--yellow);
+    transform: scale(1.25);
+  }
+
+  .xmas__title--sm {
+    font-size: clamp(30px, 7.4vw, 54px);
+  }
+
+  .xmas__slide--form {
+    padding-top: 8px;
+  }
+
+  .xmas__form-wrap,
+  .xmas__done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .xmas__done[hidden],
+  .xmas__form-wrap[hidden] {
+    display: none;
+  }
+
+  .xmas__form {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 440px);
+    margin-top: 22px;
+    text-align: left;
+  }
+
+  .xmas__input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid rgb(243 242 236 / 0.35);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    caret-color: var(--yellow);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .xmas__input:focus {
+    border-color: var(--yellow);
+  }
+
+  .xmas__input::placeholder {
+    color: rgb(243 242 236 / 0.4);
+  }
+
+  .xmas__check {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: start;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.85);
+    cursor: pointer;
+  }
+
+  .xmas__check input {
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--yellow);
+  }
+
+  .xmas__check.is-wrong {
+    animation: xmas-shake 0.4s ease;
+    color: var(--yellow);
+  }
+
+  @keyframes xmas-shake {
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+
+  .xmas__check a,
+  .xmas__legal a {
+    color: var(--yellow);
+  }
+
+  .xmas__submit {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .xmas__submit[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .xmas__status {
+    min-height: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--yellow);
+  }
+
+  .xmas__status:empty {
+    display: none;
+  }
+
+  .xmas__note {
+    font-size: 12px;
+    color: rgb(243 242 236 / 0.6);
+  }
+
+  .xmas__legal {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: rgb(243 242 236 / 0.45);
+  }
+
+  .xmas__legal strong {
+    color: rgb(243 242 236 / 0.65);
+    font-weight: 600;
+  }
+
+  .xmas__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Móviles: la pantalla del formulario, más compacta para que quepa lo importante. */
+  @media (max-height: 820px) {
+    .xmas__slide--form .xmas__kicker {
+      display: none;
+    }
+
+    .xmas__slide--form .xmas__title--sm {
+      margin-top: 0;
+      font-size: clamp(26px, 6.8vw, 44px);
+    }
+
+    .xmas__slide--form .xmas__text {
+      margin-top: 12px;
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+
+    .xmas__slide--form .xmas__form {
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .xmas__slide--form .xmas__input {
+      height: 50px;
+    }
+
+    .xmas__slide--form .xmas__submit {
+      min-height: 50px;
+    }
+  }
+
+  @media (max-height: 640px) {
+    .xmas__hat:not(.xmas__hat--logo) {
+      width: 64px;
+      margin-bottom: 8px;
+    }
+
+    .xmas__btn {
+      margin-top: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas__hat {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { track } from '../scripts/consent';
+  import { EMAIL_RE, TYPO_DOMAINS, BAD_EMAIL } from '../scripts/gate';
+
+  const root = document.querySelector<HTMLElement>('[data-xmas]');
+  if (root) {
+    const params = new URLSearchParams(location.search);
+    // El QR de la sudadera apunta a www.poyagorda.com: quien entra por ese dominio viene de la sudadera.
+    const viaQrHost = Boolean(root.dataset.qrHost) && location.hostname === root.dataset.qrHost;
+    const fromShirt = params.get('desde') === 'sudadera' || viaQrHost;
+    const shouldOpen = root.dataset.open === 'true' || fromShirt;
+
+    if (shouldOpen) {
+      // Marca el origen para que la terminal lo sepa y lo envíe con el email.
+      document.documentElement.dataset.origen = 'sudadera';
+
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('.xmas__dots span'));
+      const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+      const navNext = root.querySelector<HTMLButtonElement>('.xmas__nav [data-next]')!;
+      let current = 0;
+      // Solo movemos el foco a los botones si el visitante usa el teclado (sin marcos raros al tocar).
+      let keyboard = false;
+      document.addEventListener('keydown', () => (keyboard = true));
+      document.addEventListener('pointerdown', () => (keyboard = false));
+
+      const stage = root.querySelector<HTMLElement>('.xmas__stage')!;
+      const show = (i: number) => {
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        stage.scrollTop = 0;
+        slides.forEach((s, k) => s.classList.toggle('is-active', k === current));
+        dots.forEach((d, k) => d.classList.toggle('is-active', k === current));
+        root.classList.toggle('is-dark', current >= 2);
+        prev.disabled = current === 0;
+        navNext.disabled = current === slides.length - 1;
+        if (keyboard) slides[current].querySelector<HTMLButtonElement>('.xmas__btn')?.focus({ preventScroll: true });
+        track('navidad_paso', { paso: current + 1 });
+      };
+
+      const close = () => {
+        root.hidden = true;
+        document.documentElement.style.overflow = '';
+        snow.stop();
+      };
+
+      // Formulario de la cuarta pantalla
+      const openedAt = performance.now();
+      const form = root.querySelector<HTMLFormElement>('[data-xmas-form]')!;
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+      const box = form.querySelector<HTMLInputElement>('input[name="consent"]')!;
+      const boxLabel = box.closest('label')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-xmas-submit]')!;
+      const status = form.querySelector<HTMLElement>('[data-xmas-status]')!;
+      let bad = 0;
+      box.addEventListener('change', () => boxLabel.classList.remove('is-wrong'));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        status.textContent = '';
+        const email = emailInput.value.trim().toLowerCase();
+        if (!EMAIL_RE.test(email) || email.length > 254) {
+          status.textContent = BAD_EMAIL[Math.min(bad++, BAD_EMAIL.length - 1)];
+          emailInput.focus();
+          return;
+        }
+        const [user, domain] = email.split('@');
+        if (TYPO_DOMAINS[domain]) {
+          emailInput.value = `${user}@${TYPO_DOMAINS[domain]}`;
+          status.textContent = `¿${domain}? Querrás decir ${TYPO_DOMAINS[domain]}, figura. Te lo he corregido. Dale otra vez.`;
+          emailInput.focus();
+          return;
+        }
+        if (!box.checked) {
+          boxLabel.classList.remove('is-wrong');
+          void boxLabel.offsetWidth;
+          boxLabel.classList.add('is-wrong');
+          status.textContent = 'Sin marcar la casilla no hay regalo. Es la ley, no nos mires así.';
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = 'Envolviendo...';
+        let res: Response | null = null;
+        let data: { ok?: boolean; status?: string } = {};
+        try {
+          res = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              name: '',
+              answers: { origen: 'sudadera' },
+              consent: true,
+              consentVersion: form.dataset.consentVersion || '',
+              website: (form.querySelector<HTMLInputElement>('input[name="website"]')?.value || '').trim(),
+              elapsed: Math.round(performance.now() - openedAt),
+            }),
+          });
+          data = await res.json().catch(() => ({}));
+        } catch {
+          res = null;
+        }
+        if (res?.ok && data.ok) {
+          track('subscribe', { status: data.status || 'subscribed', origen: 'sudadera' });
+          const done = root.querySelector<HTMLElement>('[data-xmas-done]')!;
+          if (data.status === 'exists') {
+            done.querySelector('[data-done-title]')!.textContent = 'Ya estabas dentro.';
+            done.querySelector('[data-done-text]')!.textContent =
+              'Este email ya estaba en la lista, pesado. Si no te llega nada, mira en spam.';
+          } else if (data.status !== 'pending') {
+            done.querySelector('[data-done-title]')!.textContent = 'Estás dentro.';
+            done.querySelector('[data-done-text]')!.textContent =
+              'Mejor regalo que el de Papá Noel. Ni una palabra a nadie.';
+          }
+          root.querySelector<HTMLElement>('[data-form-wrap]')!.hidden = true;
+          done.hidden = false;
+          return;
+        }
+        track('subscribe_error', { code: res?.status ?? 0, origen: 'sudadera' });
+        status.textContent =
+          res?.status === 429
+            ? 'Para el carro. Demasiados intentos. Vuelve en un rato.'
+            : res?.status === 400
+              ? 'Algo no cuadra. Revisa el email y dale otra vez.'
+              : 'Se nos ha roto algo. No es culpa tuya (esta vez). Dale otra vez.';
+        submit.disabled = false;
+        submit.textContent = 'Quiero mi regalo';
+      });
+
+      root.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => show(current + 1)));
+      prev.addEventListener('click', () => show(current - 1));
+      root.querySelectorAll('[data-xmas-close]').forEach((b) => b.addEventListener('click', close));
+      document.addEventListener('keydown', (e) => {
+        if (root.hidden) return;
+        const t = e.target as HTMLElement;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight') show(current + 1);
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'Escape') close();
+      });
+
+      // Deslizar con el dedo
+      let x0: number | null = null;
+      root.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+      root.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 60) show(current + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+
+      // Nieve
+      const snow = (() => {
+        const canvas = root.querySelector<HTMLCanvasElement>('[data-snow]')!;
+        const ctx = canvas.getContext('2d');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let raf = 0;
+        let flakes: { x: number; y: number; r: number; s: number; d: number }[] = [];
+        const resize = () => {
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = innerWidth * dpr;
+          canvas.height = innerHeight * dpr;
+          ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const n = Math.round(Math.min(110, (innerWidth * innerHeight) / 11000));
+          flakes = Array.from({ length: n }, () => ({
+            x: Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            r: 0.6 + Math.random() * 2.2,
+            s: 0.3 + Math.random() * 0.9,
+            d: Math.random() * Math.PI * 2,
+          }));
+        };
+        const tick = (t: number) => {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          ctx.fillStyle = 'rgba(243,242,236,0.75)';
+          for (const f of flakes) {
+            f.y += f.s;
+            f.x += Math.sin(t / 1400 + f.d) * 0.35;
+            if (f.y > innerHeight + 4) {
+              f.y = -4;
+              f.x = Math.random() * innerWidth;
+            }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        if (!reduce && ctx) {
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+          raf = requestAnimationFrame(tick);
+        }
+        return { stop: () => cancelAnimationFrame(raf) };
+      })();
+
+      root.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      show(0);
+      root.focus({ preventScroll: true });
+      track('navidad_abre', { via: viaQrHost ? 'qr' : fromShirt ? 'parametro' : 'pagina' });
+    }
+  }
+</script>

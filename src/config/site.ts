@@ -42,3 +42,15 @@ export const newsletterProcessor = {
 
 /** Versión del texto de consentimiento. Cámbiala si cambias el texto del checkbox. */
 export const CONSENT_VERSION = '2026-11-07';
+
+/**
+ * Campaña de Navidad (sudadera con QR).
+ * El QR impreso apunta a https://www.poyagorda.com/, así que quien entra por www.poyagorda.com
+ * viene de la sudadera y ve a Papá Noel. Para que funcione, en Vercel poyagorda.com (sin www)
+ * debe ser el dominio principal y www NO debe redirigir. Al acabar la campaña, pon activa: false.
+ */
+export const navidad = {
+  activa: true,
+  hostQR: 'www.poyagorda.com',
+};
+
