@@ -45,12 +45,11 @@ export const CONSENT_VERSION = '2026-11-07';
 
 /**
  * Campaña de Navidad (sudadera con QR).
- * El QR impreso apunta a https://www.poyagorda.com/, así que quien entra por www.poyagorda.com
- * viene de la sudadera y ve a Papá Noel. Para que funcione, en Vercel poyagorda.com (sin www)
- * debe ser el dominio principal y www NO debe redirigir. Al acabar la campaña, pon activa: false.
+ * El QR de la sudadera apunta a https://poyagorda.com/navidad: esa página muestra a Papá Noel
+ * delante de la web. También se abre con ?desde=sudadera. Al acabar la campaña, pon activa: false
+ * y /navidad mostrará la web normal.
  */
 export const navidad = {
   activa: true,
-  hostQR: 'www.poyagorda.com',
+  url: 'https://poyagorda.com/navidad',
 };
-

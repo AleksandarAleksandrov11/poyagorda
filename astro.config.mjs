@@ -3,8 +3,7 @@ import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
-// URL pública canónica: poyagorda.com (sin www). www.poyagorda.com se reserva para el QR de la
-// sudadera de Navidad (ver navidad en src/config/site.ts), así que nunca debe ser la canónica.
+// URL pública canónica: poyagorda.com (sin www). En Vercel, www.poyagorda.com debe redirigir aquí.
 const envSite = (process.env.SITE_URL || '').replace(/\/$/, '');
 const site = !envSite || envSite === 'https://www.poyagorda.com' ? 'https://poyagorda.com' : envSite;
 
