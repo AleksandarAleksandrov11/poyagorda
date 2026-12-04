@@ -5,6 +5,7 @@
  * que acaban llevando a la terminal para dejar el email.
  */
 import { legal, newsletterProcessor, CONSENT_VERSION, navidad } from '../config/site';
+import Santa from './Santa.astro';
 
 interface Props {
   open?: boolean;
@@ -28,13 +29,8 @@ const { open = false } = Astro.props;
   <div class="xmas__stage">
     <!-- 1 -->
     <section class="xmas__slide is-active" data-slide="0" aria-live="polite">
-      <svg class="xmas__hat" viewBox="0 0 120 90" aria-hidden="true">
-        <path d="M14 70 C 30 26, 70 6, 104 22 C 92 30, 86 44, 84 70 Z" fill="#c8102e" />
-        <rect x="4" y="64" width="92" height="20" rx="10" fill="#f3f2ec" />
-        <circle cx="106" cy="22" r="11" fill="#f3f2ec" />
-      </svg>
-      <p class="xmas__kicker">Un momento.</p>
-      <h2 class="xmas__title">¡Pero bueno!</h2>
+      <Santa />
+      <h2 class="xmas__title xmas__title--first">¡Pero bueno!</h2>
       <p class="xmas__text">
         Te pedí <strong>UNA</strong> sola cosa. Una.<br />Que no escanearas el puñetero QR.
       </p>
@@ -44,7 +40,7 @@ const { open = false } = Astro.props;
     </section>
 
     <!-- 2 -->
-    <section class="xmas__slide" data-slide="1" aria-live="polite">
+    <section class="xmas__slide is-gone" data-slide="1" aria-live="polite">
       <p class="xmas__kicker">Vale, vale.</p>
       <h2 class="xmas__title">Aunque, pensándolo bien...</h2>
       <p class="xmas__text">
@@ -58,7 +54,7 @@ const { open = false } = Astro.props;
     </section>
 
     <!-- 3 -->
-    <section class="xmas__slide xmas__slide--dark" data-slide="2" aria-live="polite">
+    <section class="xmas__slide xmas__slide--dark is-gone" data-slide="2" aria-live="polite">
       <p class="xmas__kicker">Felices fiestas.</p>
       <div class="xmas__logo" aria-label="POYAGORDA.">
         <span class="xmas__p-wrap">
@@ -79,7 +75,7 @@ const { open = false } = Astro.props;
     </section>
 
     <!-- 4: el correo, aquí mismo. Sin las preguntas de la web. -->
-    <section class="xmas__slide xmas__slide--dark xmas__slide--form" data-slide="3" aria-live="polite">
+    <section class="xmas__slide xmas__slide--dark xmas__slide--form is-gone" data-slide="3" aria-live="polite">
       <div class="xmas__form-wrap" data-form-wrap>
         <p class="xmas__kicker">Último regalo.</p>
         <h2 class="xmas__title xmas__title--sm">
@@ -235,6 +231,11 @@ const { open = false } = Astro.props;
       visibility 0s linear 0.45s;
   }
 
+  /* Las pantallas que no se ven salen del flujo para no estirar el alto de las demás. */
+  .xmas__slide.is-gone {
+    display: none;
+  }
+
   .xmas__slide.is-active {
     opacity: 1;
     visibility: visible;
@@ -321,10 +322,12 @@ const { open = false } = Astro.props;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
   }
 
-  .xmas__btn:hover {
-    background: var(--white);
-    color: var(--granate-2);
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .xmas__btn:hover {
+      background: var(--white);
+      color: var(--granate-2);
+      transform: translateY(-2px);
+    }
   }
 
   .xmas__btn--yellow {
@@ -333,10 +336,12 @@ const { open = false } = Astro.props;
     color: var(--black);
   }
 
-  .xmas__btn--yellow:hover {
-    border-color: var(--white);
-    background: var(--white);
-    color: var(--black);
+  @media (hover: hover) {
+    .xmas__btn--yellow:hover {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--black);
+    }
   }
 
   .xmas__link {
@@ -436,6 +441,29 @@ const { open = false } = Astro.props;
   .xmas__dots span.is-active {
     background: var(--yellow);
     transform: scale(1.25);
+  }
+
+  .xmas__title--first {
+    margin-top: 10px;
+  }
+
+  @media (max-height: 820px) {
+    [data-slide='0'] .xmas__title {
+      font-size: clamp(32px, 8.4vw, 56px);
+    }
+
+    [data-slide='0'] .xmas__text {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    [data-slide='0'] .xmas__big {
+      margin-top: 16px;
+    }
+
+    [data-slide='0'] .xmas__btn {
+      margin-top: 20px;
+    }
   }
 
   .xmas__title--sm {
@@ -598,6 +626,15 @@ const { open = false } = Astro.props;
     .xmas__slide--form .xmas__submit {
       min-height: 50px;
     }
+
+    /* En móvil ya está "Saltar" arriba: el enlace de abajo sobra y empuja el formulario. */
+    .xmas__slide--form .xmas__form-wrap > .xmas__link {
+      display: none;
+    }
+
+    .xmas__slide--form .xmas__note {
+      margin-top: -2px;
+    }
   }
 
   @media (max-height: 640px) {
@@ -608,6 +645,61 @@ const { open = false } = Astro.props;
 
     .xmas__btn {
       margin-top: 22px;
+    }
+  }
+
+  /* Móviles muy pequeños (320 × 568 y similares): todo más compacto para que quepa sin scroll. */
+  @media (max-height: 620px) {
+    .xmas__top {
+      padding-top: calc(8px + env(safe-area-inset-top, 0));
+    }
+
+    .xmas__slide {
+      padding: 10px 0;
+    }
+
+    .xmas__kicker {
+      font-size: 10.5px;
+    }
+
+    .xmas__title {
+      margin-top: 8px;
+      font-size: 30px;
+    }
+
+    [data-slide='0'] .xmas__title {
+      font-size: 30px;
+    }
+
+    .xmas__text,
+    [data-slide='0'] .xmas__text {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.38;
+    }
+
+    .xmas__big,
+    [data-slide='0'] .xmas__big {
+      margin-top: 12px;
+      font-size: 20px;
+    }
+
+    .xmas__btn,
+    [data-slide='0'] .xmas__btn {
+      min-height: 46px;
+      margin-top: 16px;
+    }
+
+    .xmas__logo {
+      margin-top: 22px;
+    }
+
+    .xmas__nav {
+      padding: 4px 0 calc(8px + env(safe-area-inset-bottom, 0));
+    }
+
+    .xmas__slide--form .xmas__text {
+      font-size: 14px;
     }
   }
 
@@ -645,9 +737,21 @@ const { open = false } = Astro.props;
 
       const stage = root.querySelector<HTMLElement>('.xmas__stage')!;
       const show = (i: number) => {
+        const prevIdx = current;
         current = Math.max(0, Math.min(slides.length - 1, i));
         stage.scrollTop = 0;
+        const next = slides[current];
+        if (next.classList.contains('is-gone')) {
+          next.classList.remove('is-gone');
+          void next.offsetWidth; // para que se vea la animación de entrada
+        }
         slides.forEach((s, k) => s.classList.toggle('is-active', k === current));
+        if (prevIdx !== current) {
+          const prev = slides[prevIdx];
+          setTimeout(() => {
+            if (!prev.classList.contains('is-active')) prev.classList.add('is-gone');
+          }, 460);
+        }
         dots.forEach((d, k) => d.classList.toggle('is-active', k === current));
         root.classList.toggle('is-dark', current >= 2);
         prev.disabled = current === 0;
