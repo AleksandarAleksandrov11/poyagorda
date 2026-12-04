@@ -15,8 +15,8 @@ const { open = false } = Astro.props;
 <div
   class="xmas"
   data-xmas
-  data-open={open ? 'true' : undefined}
-  data-qr-host={navidad.activa ? navidad.hostQR : undefined}
+  data-open={open && navidad.activa ? 'true' : undefined}
+  data-active={navidad.activa ? 'true' : undefined}
   hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Mensaje de Papá Noel">
   <canvas class="xmas__snow" data-snow aria-hidden="true"></canvas>
 
@@ -625,9 +625,8 @@ const { open = false } = Astro.props;
   const root = document.querySelector<HTMLElement>('[data-xmas]');
   if (root) {
     const params = new URLSearchParams(location.search);
-    // El QR de la sudadera apunta a www.poyagorda.com: quien entra por ese dominio viene de la sudadera.
-    const viaQrHost = Boolean(root.dataset.qrHost) && location.hostname === root.dataset.qrHost;
-    const fromShirt = params.get('desde') === 'sudadera' || viaQrHost;
+    // Se abre en /navidad (la página del QR) o con ?desde=sudadera, mientras la campaña esté activa.
+    const fromShirt = root.dataset.active === 'true' && params.get('desde') === 'sudadera';
     const shouldOpen = root.dataset.open === 'true' || fromShirt;
 
     if (shouldOpen) {
@@ -818,7 +817,7 @@ const { open = false } = Astro.props;
       document.documentElement.style.overflow = 'hidden';
       show(0);
       root.focus({ preventScroll: true });
-      track('navidad_abre', { via: viaQrHost ? 'qr' : fromShirt ? 'parametro' : 'pagina' });
+      track('navidad_abre', { via: fromShirt ? 'parametro' : 'qr' });
     }
   }
 </script>

@@ -223,19 +223,18 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 ## 9. Campaña de Navidad: sudadera con QR
 
 - **La sudadera** (ya encargada, no se puede cambiar): granate. Delante, la "P." con gorro de Papá Noel, sin el nombre POYAGORDA (el nombre se descubre al escanear). Detrás, Papá Noel señalando un QR: "Papá Noel me ha dicho que **no escanees esto**. Luego no digas que no te avisé."
-- **El QR apunta a `https://www.poyagorda.com/`.** Como no se puede cambiar, el dominio con www queda reservado para la sudadera: **quien entra por www.poyagorda.com ve la experiencia de Papá Noel**; quien entra por **poyagorda.com** (sin www) ve la web normal.
-- **Requisito en Vercel (Settings → Domains):** `poyagorda.com` debe ser el dominio principal (sin redirigir a www) y `www.poyagorda.com` debe estar conectado a producción **sin redirección**. Si www redirige a poyagorda.com, la sudadera deja de funcionar; si poyagorda.com redirige a www, todo el mundo verá a Papá Noel.
-- El enlace de Instagram y cualquier otro enlace público deben usar **poyagorda.com** (sin www).
+- **El QR apunta a `https://poyagorda.com/navidad`** (QR nuevo, en `brand/qr-navidad-*.png` y `brand/qr-navidad.svg`; el recomendado es `qr-navidad-negro.png`, negro sobre blanco). El primer QR (a la portada) se descartó porque no permitía distinguir las visitas de la sudadera.
+- Papá Noel **solo** aparece en `/navidad` (con o sin www) y con `?desde=sudadera`. La portada es siempre la web normal, entre por donde entre.
 - **Qué ve quien escanea** (`src/components/Navidad.astro`): tres pantallas de historia y una cuarta con el correo, con nieve.
   1. (granate, gorro animado) "¡Pero bueno!" "Te pedí UNA sola cosa. Una. Que no escanearas el puñetero QR. Y es lo primero que haces, cabrón." "Este año te quedas sin regalos." → "Venga, no te enfades".
   2. (granate) "Aunque, pensándolo bien..." "Este año he contratado a una agencia de marketing para repartir algo más que regalos. Me dijeron que, si te prohibía escanear, acabarías escaneando. Y aquí estás, como un pringado. Lo único que no me termina de convencer es su nombre." → "¿Cómo se llaman?"
   3. (negro) "Felices fiestas." Logo POYAGORDA. con gorro. "Marketing con huevos." "Ahora entiendes por qué Papá Noel no quería que escanearas. No vendemos sudaderas. Nos dedicamos a que la gente preste atención. Como acabas de hacer tú." → "Quiero conoceros".
   4. (negro) "Último regalo." "Papá Noel te ha dejado sin nada. Nosotros, igual no." "De vez en cuando contamos historias que no vamos a publicar en Instagram. Déjanos tu email y te las contamos antes que a nadie." **Email + casilla legal + botón "Quiero mi regalo"**, sin las preguntas de la web. Nota: "Sin carbón, sin spam y sin villancicos. Dos o tres correos a la semana. Baja cuando quieras." Al enviar: "Casi dentro. Te acabamos de mandar un correo. Ábrelo y confirma, o ni Papá Noel te salva." Enlace "Paso, sigo sin regalos" para cerrar y ver la web.
 - El email se guarda con `origen: sudadera`. Si cierran la experiencia y usan la terminal, esta arranca con su intro navideña ("Vaya. Otro que pasa de Papá Noel." … "Rapidito, que se enfría el turrón.").
-- También se abre en `/navidad` y con `?desde=sudadera` (útil para probar desde poyagorda.com). `/navidad` no se indexa.
-- **Al acabar la campaña:** `navidad.activa = false` en `src/config/site.ts`.
-- Analítica (si el visitante acepta cookies): `navidad_abre` (con `via: qr`), `navidad_paso` y `subscribe` con `origen`.
+- `/navidad` no se indexa y su canónica es la portada.
+- **Al acabar la campaña:** `navidad.activa = false` en `src/config/site.ts` (entonces `/navidad` muestra la web normal).
+- Analítica (si el visitante acepta cookies): `navidad_abre` (`via: qr` o `parametro`), `navidad_paso` y `subscribe` con `origen`.
 
 ## 10. Dominio principal
 
-La dirección principal es **poyagorda.com** (sin www): canónica, sitemap y enlaces de los correos. `www.poyagorda.com` se reserva para el QR de la sudadera (ver sección 9). Si en Vercel hay `SITE_URL=https://www.poyagorda.com`, el código lo corrige solo a poyagorda.com.
+En Vercel, un dominio redirige al otro (con la ruta incluida, así que `/navidad` funciona en los dos). La dirección canónica del código debe coincidir con el dominio principal de Vercel; se define en `astro.config.mjs`.
