@@ -3,12 +3,10 @@ import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
-// URL pública canónica. En Vercel la principal es www.poyagorda.com (poyagorda.com redirige a ella),
-// así que la canónica, el sitemap y los enlaces de los correos usan www. Si alguien deja SITE_URL
-// en Vercel apuntando al dominio sin www, se corrige aquí para que nunca vuelvan a chocar.
+// URL pública canónica: poyagorda.com (sin www). www.poyagorda.com se reserva para el QR de la
+// sudadera de Navidad (ver navidad en src/config/site.ts), así que nunca debe ser la canónica.
 const envSite = (process.env.SITE_URL || '').replace(/\/$/, '');
-const site =
-  !envSite || envSite === 'https://poyagorda.com' ? 'https://www.poyagorda.com' : envSite;
+const site = !envSite || envSite === 'https://www.poyagorda.com' ? 'https://poyagorda.com' : envSite;
 
 export default defineConfig({
   site,

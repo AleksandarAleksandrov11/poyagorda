@@ -127,7 +127,7 @@ const ASK_NAME = '¿Cómo te llamas? Si eres de los misteriosos, déjalo en blan
 const ASK_EMAIL = 'Ahora tu email. El de verdad, no el que usas para el spam.';
 const ASK_CONSENT = 'Última cosa. La parte legal, que si no nos crujen. Marca la casilla y para dentro.';
 
-const BAD_EMAIL = [
+export const BAD_EMAIL = [
   'Eso no es un email ni de coña. Otra vez.',
   '¿Te tiembla el dedo? Revisa eso.',
   'Venga, que tú puedes. Con su arroba y todo.',
@@ -140,7 +140,7 @@ const INSULTS = [
   'pringao', 'pringado', 'payaso', 'mamon', 'gilipolla', 'zorra', 'culo', 'caca', 'pedo',
 ];
 
-const TYPO_DOMAINS: Record<string, string> = {
+export const TYPO_DOMAINS: Record<string, string> = {
   'gmial.com': 'gmail.com',
   'gmai.com': 'gmail.com',
   'gmal.com': 'gmail.com',
@@ -159,7 +159,7 @@ const TYPO_DOMAINS: Record<string, string> = {
   'icloud.con': 'icloud.com',
 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
+export const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const normalize = (s: string) =>
@@ -706,9 +706,6 @@ export function initGate() {
     );
     io.observe(term);
   }
-
-  // La campaña de Navidad avisa cuando el visitante pulsa "Abre la puerta".
-  window.addEventListener('pg:enter', () => setTimeout(start, 700));
 
   // Los botones "Entrar" llevan aquí y arrancan.
   document.querySelectorAll('[data-enter]').forEach((a) =>
