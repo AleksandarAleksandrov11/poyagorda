@@ -66,10 +66,12 @@ Una sola página interactiva con cabecera fija, tres bloques y pie, más las pá
 Logo pequeño (aparece al dejar atrás el logo grande), enlace a Instagram y botón **"Entrar"**, que lleva a la terminal.
 
 ### Bloque 1. Portada
-- Pequeño: "Marketing con huevos."
+- Pequeño arriba: "Agencia de marketing." (suena muy profesional a propósito, para contrastar con lo que viene debajo; cambio del 4/12/2026, ya fuera de la fase misteriosa).
 - Logo gigante animado: las letras parpadean como un neón roto, el logo "engorda" (se ensancha) y el punto amarillo cae, rebota y queda latiendo. En ordenador, al pasar el ratón, el logo engorda todavía más (juego con el nombre).
-- "Algo gordo se acerca." / "**Y tú, de momento, estás fuera.**"
-- Botones: "Quiero entrar" y "Baja, que no muerde".
+- "Para montar un negocio hay que tener huevos." / "**Para hacer que destaque, también.**"
+- Botones: "Vamos al lío" (lleva a la terminal) y "Baja, que no muerde".
+- "Marketing con huevos" queda al final, en el pie (para no repetir "huevos" arriba).
+- Antes ponía "Marketing con huevos." arriba y "Algo gordo se acerca. Y tú, de momento, estás fuera." (fase misteriosa).
 
 ### Bloque 2. La linterna
 - Indicación: "Mueve el ratón (o toca la pantalla). Aquí hay cosas que no quieres leer."
