@@ -71,7 +71,7 @@ Si cambias el texto de la casilla de consentimiento, sube `CONSENT_VERSION`.
 ## Qué cumple
 
 - Casilla de consentimiento sin marcar, con enlace a privacidad y primera capa informativa (RGPD/LOPDGDD).
-- Edad mínima 14 años. Doble opt-in. Baja en cada correo.
+- Solo mayores de 18 años. Doble opt-in. Baja en cada correo.
 - Aviso de cookies con Aceptar y Rechazar al mismo nivel y panel de configuración; la analítica no se carga sin permiso.
 - Tipografías servidas desde el propio dominio (sin Google Fonts).
 - Antispam: campo trampa, tiempo mínimo y límite de intentos por IP.
