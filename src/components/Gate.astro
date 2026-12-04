@@ -9,10 +9,9 @@ import { legal, newsletterProcessor, CONSENT_VERSION } from '../config/site';
       <h2 id="gate-title" class="display gate__title">
         Responde.<br /><span class="y">Sin mentir, que se te nota.</span>
       </h2>
-      <p class="gate__sub">
-        Responde, déjanos tu email y serás de los primeros en enterarte de qué cojones es esto. Si no, pues nada, sigue
-        con tu vida.
-      </p>
+      <p class="gate__sub">Algún día intentaremos venderte algo. Tampoco vamos a hacernos los santos.</p>
+      <p class="gate__sub">De momento, nos conformamos con que sepas leer.</p>
+      <p class="gate__sub">Responde y seguimos por correo. Si no, pues nada, sigue con tu vida.</p>
     </header>
 
     <div class="term" id="entrar" data-term data-consent-version={CONSENT_VERSION}>
@@ -105,6 +104,10 @@ import { legal, newsletterProcessor, CONSENT_VERSION } from '../config/site';
     margin-top: 18px;
     font-size: clamp(38px, 5vw, 74px);
     font-stretch: 85%;
+  }
+
+  .gate__sub + .gate__sub {
+    margin-top: 14px;
   }
 
   .gate__sub {
