@@ -34,7 +34,7 @@ const { open = false } = Astro.props;
       <p class="xmas__text">
         Te pedí <strong>UNA</strong> sola cosa. Una.<br />Que no escanearas el puñetero QR.
       </p>
-      <p class="xmas__text">Y es lo primero que haces, cabrón.</p>
+      <p class="xmas__text">Y es lo primero que haces.</p>
       <p class="xmas__big">Este año te quedas sin regalos.</p>
       <button type="button" class="xmas__btn" data-next>Venga, no te enfades</button>
     </section>
@@ -306,6 +306,7 @@ const { open = false } = Astro.props;
   }
 
   .xmas__btn {
+    position: relative;
     width: min(100%, 420px);
     min-height: 54px;
     margin-top: 32px;
@@ -342,6 +343,39 @@ const { open = false } = Astro.props;
       background: var(--white);
       color: var(--black);
     }
+  }
+
+  /* Pegatina "¡Púlsame!" en los botones que pasan de pantalla, que hay mucho despistado. */
+  .xmas__slide .xmas__btn[data-next]::after {
+    content: '¡Púlsame!';
+    position: absolute;
+    top: -13px;
+    right: -8px;
+    padding: 4px 9px 5px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 900;
+    font-stretch: 100%;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+    transform: rotate(6deg);
+    animation: sticker 1.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .xmas__slide .xmas__btn--yellow[data-next]::after {
+    background: var(--white);
+  }
+
+  @keyframes sticker {
+    0%, 70%, 100% { transform: rotate(6deg) scale(1); }
+    78% { transform: rotate(-4deg) scale(1.12); }
+    86% { transform: rotate(9deg) scale(1.05); }
+    93% { transform: rotate(4deg) scale(1); }
   }
 
   .xmas__link {
@@ -704,6 +738,10 @@ const { open = false } = Astro.props;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .xmas__slide .xmas__btn[data-next]::after {
+      animation: none;
+    }
+
     .xmas__hat {
       animation: none;
     }
