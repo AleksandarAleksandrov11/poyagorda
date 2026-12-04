@@ -151,7 +151,7 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 - Ojo: las campañas que se envíen desde Brevo incluyen por obligación la dirección postal del perfil de la cuenta de Brevo.
 
 ### Cumplimiento legal implementado
-- Casilla de consentimiento sin marcar, edad mínima de 14 años (LOPDGDD), primera capa informativa junto al formulario.
+- Casilla de consentimiento sin marcar, edad mínima de 18 años (decisión del cliente, 4/12/2026), primera capa informativa junto al formulario.
 - Doble opt-in y baja en cada correo.
 - Aviso de cookies con "Aceptar" y "Rechazar" al mismo nivel y panel de configuración. **La analítica no se carga sin permiso.**
 - Prueba de consentimiento guardada (fecha, IP, navegador y versión del texto legal).

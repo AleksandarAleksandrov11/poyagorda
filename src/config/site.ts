@@ -41,7 +41,7 @@ export const newsletterProcessor = {
 };
 
 /** Versión del texto de consentimiento. Cámbiala si cambias el texto del checkbox. */
-export const CONSENT_VERSION = '2026-11-07';
+export const CONSENT_VERSION = '2026-12-04';
 
 /**
  * Campaña de Navidad (sudadera con QR).
