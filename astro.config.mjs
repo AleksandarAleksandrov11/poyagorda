@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
-// URL pública canónica: poyagorda.com (sin www). En Vercel, www.poyagorda.com debe redirigir aquí.
-const envSite = (process.env.SITE_URL || '').replace(/\/$/, '');
-const site = !envSite || envSite === 'https://www.poyagorda.com' ? 'https://poyagorda.com' : envSite;
+// URL pública canónica. En Vercel la principal es www.poyagorda.com (poyagorda.com redirige a ella,
+// conservando la ruta). Si cambias la redirección en Vercel, cambia también esto.
+const site = (process.env.SITE_URL || 'https://www.poyagorda.com').replace(/\/$/, '').replace('https://poyagorda.com', 'https://www.poyagorda.com');
 
 export default defineConfig({
   site,

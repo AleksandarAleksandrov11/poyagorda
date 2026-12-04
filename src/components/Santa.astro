@@ -1,0 +1,821 @@
+---
+/**
+ * Papá Noel asomado por encima de un borde, como en la sudadera: medio cuerpo, manos apoyadas
+ * señalando hacia abajo. Entra subiendo desde detrás, sigue el dedo/ratón con los ojos, parpadea,
+ * tamborilea, niega con el índice y el gorro no para quieto. Al tocarlo alterna tres reacciones:
+ * se descojona, se cabrea o se esconde y vuelve a asomarse.
+ */
+---
+
+<div class="santa-wrap">
+  <button type="button" class="santa" data-santa aria-label="Papá Noel. Tócale, no muerde.">
+    <svg class="santa__svg" viewBox="0 0 260 186" aria-hidden="true">
+      <defs>
+        <clipPath id="santa-ledge-clip">
+          <rect x="-40" y="-120" width="340" height="270" />
+        </clipPath>
+      </defs>
+
+      <!-- todo lo que queda detrás del borde (recortado por abajo) -->
+      <g clip-path="url(#santa-ledge-clip)">
+        <g class="s-rise">
+          <g class="s-pop">
+            <!-- hombros y mangas -->
+            <ellipse cx="130" cy="182" rx="98" ry="58" fill="#c8102e" />
+            <ellipse cx="96" cy="160" rx="30" ry="22" fill="#e0233f" opacity="0.4" />
+            <path d="M44 150 C 40 132, 56 120, 74 122" stroke="#c8102e" stroke-width="26" stroke-linecap="round" fill="none" />
+            <path d="M216 150 C 220 132, 204 120, 186 122" stroke="#c8102e" stroke-width="26" stroke-linecap="round" fill="none" />
+
+            <!-- cabeza -->
+            <g class="s-head">
+              <g class="s-steam">
+                <circle class="s-puff s-puff--1" cx="92" cy="86" r="7" fill="#f3f2ec" />
+                <circle class="s-puff s-puff--2" cx="168" cy="86" r="7" fill="#f3f2ec" />
+                <circle class="s-puff s-puff--3" cx="86" cy="78" r="5" fill="#f3f2ec" />
+                <circle class="s-puff s-puff--4" cx="174" cy="78" r="5" fill="#f3f2ec" />
+              </g>
+              <circle cx="95" cy="92" r="8" fill="#f2b896" />
+              <circle cx="165" cy="92" r="8" fill="#f2b896" />
+              <circle class="s-face" cx="130" cy="88" r="35" fill="#f5c7a1" />
+              <circle cx="106" cy="99" r="8" fill="#ef8f8f" opacity="0.55" />
+              <circle cx="154" cy="99" r="8" fill="#ef8f8f" opacity="0.55" />
+
+              <!-- ojos (siguen al dedo) -->
+              <g class="s-eyes" data-eyes>
+                <g class="s-eye"><ellipse cx="117" cy="84" rx="4.2" ry="5.6" fill="#1a1a1a" /><circle cx="118.4" cy="82.2" r="1.4" fill="#fff" /></g>
+                <g class="s-eye"><ellipse cx="143" cy="84" rx="4.2" ry="5.6" fill="#1a1a1a" /><circle cx="144.4" cy="82.2" r="1.4" fill="#fff" /></g>
+              </g>
+
+              <path class="s-brow s-brow--l" d="M105 71 L124 76" stroke="#f3f2ec" stroke-width="6" stroke-linecap="round" />
+              <path class="s-brow s-brow--r" d="M155 71 L136 76" stroke="#f3f2ec" stroke-width="6" stroke-linecap="round" />
+
+              <!-- barba -->
+              <path
+                d="M90 86 C 88 112, 96 132, 108 146 C 116 158, 124 166, 130 166 C 136 166, 144 158, 152 146 C 164 132, 172 112, 170 86 C 158 102, 146 108, 130 108 C 114 108, 102 102, 90 86 Z"
+                fill="#f3f2ec"
+              />
+              <circle cx="95" cy="116" r="8" fill="#f3f2ec" />
+              <circle cx="165" cy="116" r="8" fill="#f3f2ec" />
+              <circle cx="104" cy="136" r="9" fill="#f3f2ec" />
+              <circle cx="156" cy="136" r="9" fill="#f3f2ec" />
+              <circle cx="118" cy="152" r="9" fill="#f3f2ec" />
+              <circle cx="142" cy="152" r="9" fill="#f3f2ec" />
+              <path d="M110 128 C 114 136, 120 142, 126 144" stroke="#d9d7cf" stroke-width="2" fill="none" stroke-linecap="round" />
+              <path d="M150 128 C 146 136, 140 142, 134 144" stroke="#d9d7cf" stroke-width="2" fill="none" stroke-linecap="round" />
+
+              <g class="s-mouth">
+                <ellipse cx="130" cy="117" rx="11" ry="9" fill="#7a1020" />
+                <ellipse cx="130" cy="121.5" rx="6.5" ry="3.6" fill="#e0566a" />
+              </g>
+
+              <path d="M130 104 C 121 95, 107 95, 96 106 C 105 113, 121 113, 130 107 Z" fill="#f3f2ec" />
+              <path d="M130 104 C 139 95, 153 95, 164 106 C 155 113, 139 113, 130 107 Z" fill="#f3f2ec" />
+              <circle cx="130" cy="97" r="7.5" fill="#e8897a" />
+              <circle cx="127.6" cy="94.6" r="2.3" fill="#f6b3a6" />
+
+              <!-- gorro, con punta caída que se bambolea -->
+              <g class="s-hat">
+                <g class="s-hat-body">
+                  <path d="M93 60 C 96 24, 134 6, 168 20 C 160 32, 156 44, 167 60 Z" fill="#c8102e" />
+                  <path d="M104 54 C 110 34, 128 22, 150 20" stroke="#e0233f" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6" />
+                  <g class="s-tip">
+                    <path d="M162 16 C 182 16, 198 30, 204 50 L 190 54 C 186 40, 178 30, 164 28 Z" fill="#b30d27" />
+                    <g class="s-pompom"><circle cx="198" cy="58" r="12" fill="#f3f2ec" /><circle cx="194" cy="54" r="4" fill="#fff" /></g>
+                  </g>
+                </g>
+                <rect x="86" y="52" width="88" height="21" rx="10.5" fill="#f3f2ec" />
+              </g>
+            </g>
+
+            <!-- puños de las mangas, justo encima del borde -->
+            <rect x="34" y="128" width="40" height="16" rx="8" fill="#f3f2ec" />
+            <rect x="186" y="128" width="40" height="16" rx="8" fill="#f3f2ec" />
+          </g>
+        </g>
+      </g>
+
+      <!-- el borde en el que se apoya -->
+      <rect x="0" y="149" width="260" height="3" rx="1.5" fill="#f3f2ec" opacity="0.22" />
+
+      <!-- manos apoyadas en el borde, señalando hacia abajo (por delante del borde) -->
+      <g class="s-hands">
+        <g class="s-hand s-hand--l">
+          <rect x="38" y="136" width="34" height="22" rx="10" fill="#f3f2ec" />
+          <path d="M42 150 q4 4 8 0 M50 151 q4 4 8 0" stroke="#cfcdc4" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <rect class="s-finger" x="62" y="146" width="9" height="30" rx="4.5" fill="#f3f2ec" />
+          <path d="M64 170 h5" stroke="#cfcdc4" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M70 140 C 76 142, 78 148, 74 152" stroke="#e6e4dc" stroke-width="6" fill="none" stroke-linecap="round" />
+        </g>
+        <g class="s-hand s-hand--r">
+          <rect x="188" y="136" width="34" height="22" rx="10" fill="#f3f2ec" />
+          <path d="M202 150 q4 4 8 0 M210 151 q4 4 8 0" stroke="#cfcdc4" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <rect class="s-finger" x="189" y="146" width="9" height="30" rx="4.5" fill="#f3f2ec" />
+          <path d="M191 170 h5" stroke="#cfcdc4" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M190 140 C 184 142, 182 148, 186 152" stroke="#e6e4dc" stroke-width="6" fill="none" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+  </button>
+  <p class="santa__bubble" data-santa-bubble aria-live="polite"></p>
+  <p class="santa__hint">Tócale. No muerde. Bueno, un poco.</p>
+  <canvas class="santa__fx" data-santa-fx aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .santa-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .santa {
+    position: relative;
+    width: min(100%, 290px);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .santa:focus-visible {
+    outline: 2px dashed var(--yellow);
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+
+  .santa__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .santa__hint {
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgb(243 242 236 / 0.55);
+  }
+
+  .santa__bubble {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 6px);
+    z-index: 2;
+    width: max-content;
+    max-width: min(84vw, 300px);
+    padding: 10px 14px;
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 15px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-align: center;
+    text-wrap: balance;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .santa__bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2px;
+  }
+
+  .santa__bubble.is-on {
+    visibility: visible;
+    animation: bubble 2s var(--ease-out) forwards;
+  }
+
+  .santa__bubble.is-angry {
+    background: var(--yellow);
+  }
+
+  @keyframes bubble {
+    0% { opacity: 0; transform: translate(-50%, -10px) scale(0.5) rotate(-6deg); }
+    12% { opacity: 1; transform: translate(-50%, 8px) scale(1.08) rotate(2deg); }
+    22% { transform: translate(-50%, 4px) scale(1) rotate(-1deg); }
+    80% { opacity: 1; transform: translate(-50%, 6px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, 20px) scale(0.9); }
+  }
+
+  .santa__fx {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* ---------- piezas ---------- */
+  .s-rise,
+  .s-pop,
+  .s-head,
+  .s-hat,
+  .s-hat-body,
+  .s-tip,
+  .s-pompom,
+  .s-hand,
+  .s-finger,
+  .s-brow,
+  .s-eyes {
+    transform-box: view-box;
+  }
+
+  .s-eye,
+  .s-mouth,
+  .s-puff {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* entra subiendo desde detrás del borde */
+  .s-rise {
+    transform-origin: 130px 150px;
+    animation: s-enter 1s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.35s both;
+  }
+
+  @keyframes s-enter {
+    from { transform: translateY(150px); }
+    to { transform: translateY(0); }
+  }
+
+  .s-pop {
+    transform-origin: 130px 150px;
+    transition: transform 0.35s cubic-bezier(0.5, 0, 0.3, 1.4);
+  }
+
+  .s-hands {
+    animation: s-hands-in 0.5s cubic-bezier(0.3, 0, 0.3, 1.5) 1.05s both;
+  }
+
+  @keyframes s-hands-in {
+    0% { opacity: 0; transform: translateY(-36px); }
+    60% { opacity: 1; transform: translateY(3px) scaleY(0.9); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .s-head {
+    transform-origin: 130px 140px;
+    animation: s-head 3.4s ease-in-out infinite;
+  }
+
+  @keyframes s-head {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg) translateY(-1px); }
+  }
+
+  .s-eyes {
+    transition: transform 0.18s ease-out;
+  }
+
+  .s-eye {
+    animation: s-blink 4.2s infinite;
+  }
+
+  @keyframes s-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.08); }
+  }
+
+  .s-brow {
+    transition: transform 0.25s ease;
+  }
+
+  .s-brow--l {
+    transform-origin: 114px 74px;
+    animation: s-brow-l 6s ease-in-out infinite;
+  }
+
+  .s-brow--r {
+    transform-origin: 146px 74px;
+    animation: s-brow-r 6s ease-in-out infinite;
+  }
+
+  @keyframes s-brow-l {
+    0%, 70%, 100% { transform: rotate(0); }
+    76%, 84% { transform: rotate(-16deg) translateY(-4px); }
+  }
+
+  @keyframes s-brow-r {
+    0%, 70%, 100% { transform: rotate(0); }
+    76%, 84% { transform: rotate(16deg) translateY(-4px); }
+  }
+
+  .s-mouth {
+    transform: scaleY(0);
+  }
+
+  /* gorro: bamboleo, punta con muelle y pompón loco */
+  .s-hat {
+    transform-origin: 130px 62px;
+    animation: s-hat 4s ease-in-out infinite;
+  }
+
+  @keyframes s-hat {
+    0%, 100% { transform: rotate(-3deg); }
+    20% { transform: rotate(2deg) scale(1.02, 0.97); }
+    24% { transform: rotate(3deg) scale(0.98, 1.05) translateY(-3px); }
+    30% { transform: rotate(1deg); }
+    60% { transform: rotate(4deg); }
+  }
+
+  .s-hat-body {
+    transform-origin: 130px 60px;
+  }
+
+  .s-tip {
+    transform-origin: 164px 22px;
+    animation: s-tip 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  @keyframes s-tip {
+    0%, 100% { transform: rotate(-16deg); }
+    30% { transform: rotate(20deg); }
+    55% { transform: rotate(-6deg); }
+    78% { transform: rotate(10deg); }
+  }
+
+  .s-pompom {
+    transform-origin: 196px 50px;
+    animation: s-pompom 0.75s ease-in-out infinite;
+  }
+
+  @keyframes s-pompom {
+    0%, 100% { transform: rotate(-14deg) scale(1); }
+    50% { transform: rotate(14deg) scale(1.06, 0.94); }
+  }
+
+  /* mano izquierda: de vez en cuando niega con el índice */
+  .s-hand--l {
+    transform-origin: 54px 148px;
+    animation: s-wag 5.5s ease-in-out infinite;
+  }
+
+  @keyframes s-wag {
+    0%, 55%, 100% { transform: translateY(0) rotate(0); }
+    60% { transform: translateY(-22px) rotate(180deg); }
+    65% { transform: translateY(-22px) rotate(160deg); }
+    70% { transform: translateY(-22px) rotate(200deg); }
+    75% { transform: translateY(-22px) rotate(160deg); }
+    80% { transform: translateY(-22px) rotate(200deg); }
+    86% { transform: translateY(-22px) rotate(180deg); }
+    92% { transform: translateY(0) rotate(0); }
+  }
+
+  /* mano derecha: tamborilea con el dedo sobre el borde */
+  .s-hand--r .s-finger {
+    transform-origin: 193px 148px;
+    animation: s-tap 2.6s ease-in-out infinite;
+  }
+
+  @keyframes s-tap {
+    0%, 60%, 100% { transform: rotate(0); }
+    66% { transform: rotate(-35deg); }
+    72% { transform: rotate(0); }
+    78% { transform: rotate(-35deg); }
+    84% { transform: rotate(0); }
+  }
+
+  .s-face {
+    transition: fill 0.3s ease;
+  }
+
+  .s-puff {
+    opacity: 0;
+  }
+
+  /* ---------- reacción 1: se descojona ---------- */
+  .santa.is-laugh .s-pop {
+    animation: s-laugh-shake 0.16s ease-in-out 8;
+  }
+
+  .santa.is-laugh .s-head {
+    animation: s-head-back 1.3s ease-in-out;
+  }
+
+  .santa.is-laugh .s-mouth {
+    animation: s-mouth 0.2s ease-in-out 6 alternate;
+  }
+
+  .santa.is-laugh .s-eye {
+    animation: none;
+    transform: scaleY(0.22);
+  }
+
+  .santa.is-laugh .s-brow--l {
+    animation: none;
+    transform: rotate(-20deg) translateY(-4px);
+  }
+
+  .santa.is-laugh .s-brow--r {
+    animation: none;
+    transform: rotate(20deg) translateY(-4px);
+  }
+
+  .santa.is-laugh .s-hat-body {
+    animation: s-hat-fly 1.25s cubic-bezier(0.25, 0.7, 0.4, 1);
+  }
+
+  .santa.is-laugh .s-hand {
+    animation: s-slap 0.26s ease-in-out 4;
+  }
+
+  @keyframes s-laugh-shake {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px) scale(1.01, 0.99); }
+  }
+
+  @keyframes s-head-back {
+    0%, 100% { transform: rotate(0); }
+    25%, 75% { transform: rotate(-9deg) translateY(-4px); }
+    50% { transform: rotate(7deg) translateY(-6px); }
+  }
+
+  @keyframes s-mouth {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes s-hat-fly {
+    0% { transform: translate(0, 0) rotate(0); }
+    40% { transform: translate(20px, -90px) rotate(250deg); }
+    70% { transform: translate(8px, -46px) rotate(330deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+  }
+
+  @keyframes s-slap {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-14px); }
+    70% { transform: translateY(2px) scaleY(0.92); }
+  }
+
+  /* ---------- reacción 2: se cabrea ---------- */
+  .santa.is-angry .s-face {
+    fill: #e8505b;
+  }
+
+  .santa.is-angry .s-pop {
+    animation: s-rage 0.08s linear 14;
+  }
+
+  .santa.is-angry .s-hand {
+    animation: s-bang 0.22s cubic-bezier(0.5, 0, 0.5, 1) 5;
+  }
+
+  .santa.is-angry .s-brow--l {
+    animation: none;
+    transform: rotate(18deg) translateY(2px);
+  }
+
+  .santa.is-angry .s-brow--r {
+    animation: none;
+    transform: rotate(-18deg) translateY(2px);
+  }
+
+  .santa.is-angry .s-eye {
+    animation: none;
+    transform: scale(1.15, 0.6);
+  }
+
+  .santa.is-angry .s-tip {
+    animation: s-tip 0.3s linear 4;
+  }
+
+  .santa.is-angry .s-puff--1,
+  .santa.is-angry .s-puff--2 {
+    animation: s-puff 0.6s ease-out 3;
+  }
+
+  .santa.is-angry .s-puff--3,
+  .santa.is-angry .s-puff--4 {
+    animation: s-puff 0.6s ease-out 0.3s 3;
+  }
+
+  @keyframes s-rage {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-3px, 1px) rotate(-1.5deg); }
+    75% { transform: translate(3px, -1px) rotate(1.5deg); }
+  }
+
+  @keyframes s-bang {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-20px); }
+    75% { transform: translateY(3px) scaleY(0.88); }
+  }
+
+  @keyframes s-puff {
+    0% { opacity: 0.95; transform: translateY(0) scale(0.6); }
+    100% { opacity: 0; transform: translateY(-28px) scale(2.3); }
+  }
+
+  /* ---------- reacción 3: se esconde y vuelve ---------- */
+  .santa.is-hide .s-pop {
+    transform: translateY(150px);
+    transition: transform 0.28s cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+
+  .santa.is-hide .s-hands {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  /* la pantalla entera tiembla con el cabreo */
+  :global(.xmas.is-shake) {
+    animation: screen-shake 0.45s linear;
+  }
+
+  @keyframes screen-shake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-7px, 3px); }
+    30% { transform: translate(6px, -4px); }
+    45% { transform: translate(-5px, 2px); }
+    60% { transform: translate(4px, -2px); }
+    80% { transform: translate(-2px, 1px); }
+  }
+
+  @media (max-height: 820px) {
+    .santa {
+      width: min(100%, 210px);
+    }
+  }
+
+  @media (max-height: 700px) {
+    .santa {
+      width: min(100%, 190px);
+    }
+  }
+
+  @media (max-height: 620px) {
+    .santa {
+      width: min(100%, 156px);
+    }
+
+    .santa__hint {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .s-rise,
+    .s-hands,
+    .s-head,
+    .s-eye,
+    .s-brow--l,
+    .s-brow--r,
+    .s-hat,
+    .s-tip,
+    .s-pompom,
+    .s-hand--l,
+    .s-hand--r .s-finger {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { track } from '../scripts/consent';
+
+  const santa = document.querySelector<HTMLButtonElement>('[data-santa]');
+  const bubble = document.querySelector<HTMLElement>('[data-santa-bubble]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-santa-fx]');
+  const eyes = document.querySelector<SVGGElement>('[data-eyes]');
+
+  if (santa && bubble && canvas && eyes) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = canvas.getContext('2d');
+
+    const LAUGH = ['¡JO, JO, JO!', '¡Toma regalos, pesado!', 'Jo, jo... joder, qué gracia.', '¡Feliz Navidad, cotilla!'];
+    const ANGRY = ['¡Que no me toques, cabrón!', '¡Carbón para ti!', '¿Otra vez? Te lo advertí.', '¡Deja de tocarme las narices!'];
+    const HIDE = ['¿Me buscabas?', '¡Cucú, pesado!', 'Aquí sigo. Por desgracia.', 'No me he ido. Ni tú tampoco.'];
+    const GIFT_COLORS = [
+      ['#f9de31', '#c8102e'],
+      ['#c8102e', '#f9de31'],
+      ['#f3f2ec', '#c8102e'],
+      ['#1f7a4d', '#f9de31'],
+      ['#2b5fd9', '#f3f2ec'],
+    ];
+
+    /* ---------- ojos que siguen al dedo o al ratón ---------- */
+    let lastPointer = 0;
+    const look = (x: number, y: number) => {
+      const r = santa.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height * 0.45;
+      const dx = Math.max(-1, Math.min(1, (x - cx) / (r.width * 0.9)));
+      const dy = Math.max(-1, Math.min(1, (y - cy) / (r.height * 1.4)));
+      eyes.style.transform = `translate(${(dx * 4).toFixed(2)}px, ${(dy * 3).toFixed(2)}px)`;
+    };
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        lastPointer = performance.now();
+        look(e.clientX, e.clientY);
+      },
+      { passive: true },
+    );
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        lastPointer = performance.now();
+        look(e.clientX, e.clientY);
+      },
+      { passive: true },
+    );
+    // Si nadie se mueve, mira a su alrededor como quien no quiere la cosa.
+    if (!reduce) {
+      setInterval(() => {
+        if (performance.now() - lastPointer < 2500) return;
+        const r = santa.getBoundingClientRect();
+        look(r.left + Math.random() * r.width * 2 - r.width / 2, r.top + Math.random() * r.height * 2);
+      }, 1400);
+    }
+
+    /* ---------- partículas ---------- */
+    type P = {
+      x: number; y: number; vx: number; vy: number; r: number; vr: number;
+      s: number; life: number; kind: 'gift' | 'confetti' | 'coal' | 'snow'; c1: string; c2: string; pts?: number[];
+    };
+    let parts: P[] = [];
+    let raf = 0;
+
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+    function burst(kind: 'laugh' | 'angry') {
+      if (reduce || !ctx) return;
+      const box = santa!.getBoundingClientRect();
+      const ox = box.left + box.width / 2;
+      const oy = box.top + box.height * 0.78;
+      if (kind === 'laugh') {
+        for (let i = 0; i < 28; i++) {
+          const [c1, c2] = GIFT_COLORS[i % GIFT_COLORS.length];
+          const a = rand(-Math.PI * 0.95, -Math.PI * 0.05);
+          const sp = rand(7, 14);
+          parts.push({ x: ox + rand(-60, 60), y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: rand(0, 6), vr: rand(-0.25, 0.25), s: rand(11, 20), life: 1, kind: 'gift', c1, c2 });
+        }
+        for (let i = 0; i < 80; i++) {
+          const a = rand(0, Math.PI * 2);
+          const sp = rand(3, 12);
+          parts.push({ x: ox, y: oy - 40, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: rand(0, 6), vr: rand(-0.4, 0.4), s: rand(4, 8), life: 1, kind: 'confetti', c1: ['#f9de31', '#f3f2ec', '#c8102e', '#1f7a4d'][i % 4], c2: '' });
+        }
+      } else {
+        for (let i = 0; i < 36; i++) {
+          const pts: number[] = [];
+          const n = 6 + Math.floor(rand(0, 3));
+          for (let k = 0; k < n; k++) pts.push(rand(0.6, 1));
+          parts.push({ x: rand(0, innerWidth), y: rand(-160, -10), vx: rand(-1.2, 1.2), vy: rand(2, 6), r: rand(0, 6), vr: rand(-0.15, 0.15), s: rand(9, 17), life: 1, kind: 'coal', c1: '#2a2a2a', c2: '#444', pts });
+        }
+        for (let i = 0; i < 26; i++) {
+          const a = rand(-Math.PI, 0);
+          const sp = rand(2, 6);
+          parts.push({ x: ox + rand(-90, 90), y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 0, vr: 0, s: rand(2, 4), life: 1, kind: 'snow', c1: '#f3f2ec', c2: '' });
+        }
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    function drawGift(p: P) {
+      const s = p.s;
+      ctx!.fillStyle = p.c1;
+      ctx!.fillRect(-s / 2, -s / 2, s, s);
+      ctx!.fillStyle = p.c2;
+      ctx!.fillRect(-s * 0.09, -s / 2, s * 0.18, s);
+      ctx!.fillRect(-s / 2, -s * 0.09, s, s * 0.18);
+      ctx!.beginPath();
+      ctx!.ellipse(-s * 0.18, -s * 0.58, s * 0.2, s * 0.12, -0.5, 0, Math.PI * 2);
+      ctx!.ellipse(s * 0.18, -s * 0.58, s * 0.2, s * 0.12, 0.5, 0, Math.PI * 2);
+      ctx!.fill();
+    }
+
+    function drawCoal(p: P) {
+      const pts = p.pts!;
+      ctx!.beginPath();
+      pts.forEach((k, i) => {
+        const a = (i / pts.length) * Math.PI * 2;
+        const x = Math.cos(a) * p.s * 0.6 * k;
+        const y = Math.sin(a) * p.s * 0.5 * k;
+        if (i === 0) ctx!.moveTo(x, y);
+        else ctx!.lineTo(x, y);
+      });
+      ctx!.closePath();
+      ctx!.fillStyle = p.c1;
+      ctx!.fill();
+      ctx!.fillStyle = p.c2;
+      ctx!.fillRect(-p.s * 0.15, -p.s * 0.2, p.s * 0.22, p.s * 0.12);
+    }
+
+    function tick() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      parts = parts.filter((p) => p.life > 0 && p.y < innerHeight + 60);
+      for (const p of parts) {
+        const g = p.kind === 'confetti' ? 0.22 : p.kind === 'snow' ? 0.05 : p.kind === 'coal' ? 0.32 : 0.36;
+        p.vy += g;
+        p.vx *= p.kind === 'confetti' ? 0.985 : 0.995;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += p.vr;
+        p.life -= p.kind === 'coal' ? 0.004 : p.kind === 'snow' ? 0.012 : 0.006;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        if (p.kind === 'gift') drawGift(p);
+        else if (p.kind === 'coal') drawCoal(p);
+        else if (p.kind === 'snow') {
+          ctx.fillStyle = p.c1;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.s, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = p.c1;
+          ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        }
+        ctx.restore();
+      }
+      if (parts.length) raf = requestAnimationFrame(tick);
+      else {
+        raf = 0;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+      }
+    }
+
+    function say(text: string, angry: boolean) {
+      bubble!.textContent = text;
+      bubble!.classList.remove('is-on', 'is-angry');
+      void bubble!.offsetWidth;
+      bubble!.classList.toggle('is-angry', angry);
+      bubble!.classList.add('is-on');
+    }
+
+    /* ---------- reacciones al tocarlo ---------- */
+    let clicks = 0;
+    let busy = false;
+    santa.addEventListener('click', () => {
+      if (busy) return;
+      busy = true;
+      const kind = (['laugh', 'angry', 'hide'] as const)[clicks % 3];
+      const round = Math.floor(clicks / 3) % 4;
+      clicks++;
+      track('navidad_santa', { reaccion: kind, toques: clicks });
+      santa.classList.remove('is-laugh', 'is-angry', 'is-hide');
+      void santa.offsetWidth;
+
+      if (kind === 'hide') {
+        santa.classList.add('is-hide');
+        setTimeout(() => {
+          santa.classList.remove('is-hide');
+          say(HIDE[round], false);
+          navigator.vibrate?.(20);
+        }, 900);
+        setTimeout(() => (busy = false), 1500);
+        return;
+      }
+
+      const angry = kind === 'angry';
+      santa.classList.add(angry ? 'is-angry' : 'is-laugh');
+      say((angry ? ANGRY : LAUGH)[round], angry);
+      burst(angry ? 'angry' : 'laugh');
+      if (angry) {
+        const xmas = santa.closest<HTMLElement>('.xmas');
+        xmas?.classList.remove('is-shake');
+        void xmas?.offsetWidth;
+        xmas?.classList.add('is-shake');
+        navigator.vibrate?.([40, 30, 40]);
+        setTimeout(() => xmas?.classList.remove('is-shake'), 500);
+      } else {
+        navigator.vibrate?.(25);
+      }
+      setTimeout(() => {
+        santa.classList.remove('is-laugh', 'is-angry');
+        busy = false;
+      }, 1350);
+    });
+  }
+</script>
