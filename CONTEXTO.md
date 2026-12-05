@@ -66,7 +66,7 @@ Una sola página interactiva con cabecera fija, tres bloques y pie, más las pá
 Logo pequeño (aparece al dejar atrás el logo grande), enlace a Instagram y botón **"Entrar"**, que lleva a la terminal.
 
 ### Bloque 1. Portada
-- Pequeño arriba: "Agencia de marketing." (suena muy profesional a propósito, para contrastar con lo que viene debajo; cambio del 4/12/2026, ya fuera de la fase misteriosa).
+- Pequeño arriba: "Marketing sin corbata." (5/12/2026; antes fue "Agencia de marketing.", que sustituyó a la fase misteriosa).
 - Logo gigante animado: las letras parpadean como un neón roto, el logo "engorda" (se ensancha) y el punto amarillo cae, rebota y queda latiendo. En ordenador, al pasar el ratón, el logo engorda todavía más (juego con el nombre).
 - "Para montar un negocio hay que tener huevos." / "**Para hacer que destaque, también.**"
 - Botón "Vamos al lío": lleva a la linterna (bloque 2). El botón "Entrar" de la cabecera lleva a la terminal.

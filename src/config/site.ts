@@ -8,7 +8,7 @@ export const brand = {
   motto: 'Marketing con huevos.',
   slogan: 'Te auditamos el negocio. Sin anestesia y sin gilipolleces.',
   description:
-    'POYAGORDA. Agencia de marketing. Para montar un negocio hay que tener huevos. Para hacer que destaque, también. Auditorías sin anestesia y sin gilipolleces.',
+    'POYAGORDA. Marketing sin corbata. Para montar un negocio hay que tener huevos. Para hacer que destaque, también. Auditorías sin anestesia y sin gilipolleces.',
   instagram: 'https://www.instagram.com/somospoyagorda/',
   instagramHandle: '@somospoyagorda',
   /** Pon la URL de TikTok cuando exista. Si está vacía, no se muestra. */
