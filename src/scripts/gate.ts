@@ -445,7 +445,7 @@ export function initGate() {
     const msgs: Record<string, string> = {
       pending:
         'Te acabamos de mandar un correo. Ábrelo y confirma, o no existes. Mira en spam, que nos conocemos.',
-      subscribed: 'Ya eres de los nuestros. Cuando haya algo gordo que contar, serás de los primeros. Ni una palabra a nadie.',
+      subscribed: 'Ya eres de los nuestros. Podríamos seguir haciéndote preguntas, pero preferimos que empieces a hacértelas tú. El resto te lo contamos por correo.',
       exists: 'Este email ya estaba en la lista, pesado. Si no te llega nada, mira en spam o confirma el correo que te mandamos.',
     };
     insideTitle.textContent = titles[status] || titles.subscribed;
