@@ -6,8 +6,15 @@ import Base from '../layouts/Base.astro';
   <section class="msg container">
     <p class="eyebrow">Suscripción confirmada.</p>
     <h1 class="display msg__title">Ya eres<br /><span class="y">de los nuestros.</span></h1>
-    <p class="msg__text">Podríamos seguir haciéndote preguntas, pero preferimos que empieces a hacértelas tú. El resto te lo contamos por correo.</p>
-    <a class="btn" href="/">Volver al sótano</a>
+    <div class="msg__text">
+      <p>Humano y curioso. Buena combinación.</p>
+      <p>A partir de ahora nos veremos por correo.</p>
+      <p>
+        Por cierto, si alguien te pregunta por qué lees a una agencia que se llama POYAGORDA, vas a tener que
+        explicárselo tú.
+      </p>
+    </div>
+    <a class="btn" href="/">Me voy, de momento.</a>
   </section>
 </Base>
 
@@ -25,6 +32,10 @@ import Base from '../layouts/Base.astro';
     margin-top: 18px;
     font-size: clamp(48px, 10vw, 140px);
     font-stretch: 95%;
+  }
+
+  .msg__text p + p {
+    margin-top: 0.75em;
   }
 
   .msg__text {
