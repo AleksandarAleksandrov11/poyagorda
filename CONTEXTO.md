@@ -101,7 +101,7 @@ Logo pequeño (aparece al dejar atrás el logo grande), enlace a Instagram y bot
 - "Normal. Seguro que estás tirando dinero en algo. Seguimos."
 - "¿Cuánto has tirado en marketing que no ha servido para una puta mierda?" → Poco ("Mentiroso.") / Una pasta ("Lo sabemos. Se te nota en la cara.") / Prefiero no hablarlo ("Tranquilo, aquí no juzgamos. Bueno, un poco sí.")
 - "¿Sabes qué necesita tu negocio de verdad?" → Ni puta idea ("Por fin alguien honesto. Para eso existimos.") / Más seguidores ("Error. Eso dice todo el mundo y luego no venden ni un café.") / Creo que sí ("Creer es gratis. Saberlo cuesta un poco más.")
-- "Vale. Has aguantado más que la mayoría. Estamos preparando algo gordo. Muy gordo. Y solo se lo vamos a contar a los que estén dentro."
+- "Vale. Has aguantado más que la mayoría." / "Podríamos seguir haciéndote preguntas, pero preferimos que empieces a hacértelas tú." / "El resto te lo contamos por correo."
 - Nombre (opcional, con bromas: si escribe un insulto, "Qué original. Te vamos a llamar Anónimo"), email ("El de verdad, no el que usas para el spam") y casilla legal. Botón **"Meterme dentro"**.
 
 **Camino B. "Estoy en ello"** (una pregunta para que participe, pero nada sobre su negocio):

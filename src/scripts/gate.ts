@@ -120,7 +120,8 @@ const MAIN_NOTE = 'Dos o tres correos a la semana. Sin spam. Baja cuando quieras
 
 const PRE_NAME = [
   'Vale. Has aguantado más que la mayoría.',
-  'Estamos preparando algo gordo. Muy gordo. Y solo se lo vamos a contar a los que estén dentro.',
+  'Podríamos seguir haciéndote preguntas, pero preferimos que empieces a hacértelas tú.',
+  'El resto te lo contamos por correo.',
 ];
 
 const ASK_NAME = '¿Cómo te llamas? Si eres de los misteriosos, déjalo en blanco y dale a Enter.';
