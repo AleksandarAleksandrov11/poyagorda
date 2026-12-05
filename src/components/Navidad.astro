@@ -129,6 +129,7 @@ const { open = false } = Astro.props;
         <p class="xmas__text" data-done-text>
           Te acabamos de mandar un correo. Ábrelo y confirma, o ni Papá Noel te salva. Mira en spam, que nos conocemos.
         </p>
+        <p class="xmas__banner">Te vamos a alegrar las navidades <span aria-hidden="true">🎄</span></p>
       </div>
     </section>
   </div>
@@ -521,6 +522,44 @@ const { open = false } = Astro.props;
   .xmas.is-finished .xmas__skip,
   .xmas.is-finished .xmas__nav {
     visibility: hidden;
+  }
+
+  /* Rótulo amarillo de la pantalla final: parece la barra de antes, pero no se puede pulsar. */
+  .xmas__banner {
+    display: block;
+    width: min(100%, 420px);
+    min-height: 54px;
+    margin-top: 32px;
+    padding: 10px 22px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-size: clamp(12px, 3.4vw, 14px);
+    font-weight: 800;
+    font-stretch: 100%;
+    letter-spacing: 0.05em;
+    line-height: 34px;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @media (max-width: 359px) {
+    .xmas__banner {
+      white-space: normal;
+      line-height: 1.35;
+      padding: 12px 16px;
+    }
+  }
+
+  .xmas__banner span {
+    margin-left: 4px;
+    font-size: 1.25em;
+    letter-spacing: 0;
+    vertical-align: -0.1em;
   }
 
   .xmas__done[hidden],
