@@ -77,14 +77,16 @@ const { open = false } = Astro.props;
     <!-- 4: el correo, aquí mismo. Sin las preguntas de la web. -->
     <section class="xmas__slide xmas__slide--dark xmas__slide--form is-gone" data-slide="3" aria-live="polite">
       <div class="xmas__form-wrap" data-form-wrap>
-        <p class="xmas__kicker">Último regalo.</p>
         <h2 class="xmas__title xmas__title--sm">
           Papá Noel te ha dejado sin nada.<br /><span class="xmas__y">Nosotros, igual no.</span>
         </h2>
         <p class="xmas__text">
-          De vez en cuando contamos historias que no vamos a publicar en Instagram. Déjanos tu email y te las contamos
-          antes que a nadie.
+          Se nos da bien entender cómo funciona la cabeza de la gente.<br />Y todavía mejor{' '}<strong
+            >sacarle partido</strong
+          >.
         </p>
+        <p class="xmas__text">Que hayas escaneado este QR<br />no es casualidad.</p>
+        <p class="xmas__text">Te contamos cómo lo hacemos<br />por correo.</p>
         <form class="xmas__form" data-xmas-form novalidate data-consent-version={CONSENT_VERSION}>
           <label class="sr-only" for="xmas-email">Tu email</label>
           <input
@@ -105,20 +107,20 @@ const { open = false } = Astro.props;
           </div>
           <label class="xmas__check">
             <input type="checkbox" name="consent" />
-            <span>Tengo 18 años o más, he leído la <a href="/privacidad" target="_blank">Política de Privacidad</a>{' '}y las{' '}<a href="/condiciones" target="_blank">Condiciones</a>, y quiero recibir la newsletter de POYAGORDA.</span>
+            <span>Tengo 18 años o más, acepto la <a href="/privacidad" target="_blank">Política de Privacidad</a>{' '}y las{' '}<a href="/condiciones" target="_blank">Condiciones</a>, y quiero recibir la newsletter de POYAGORDA.</span>
           </label>
           <button type="submit" class="xmas__btn xmas__btn--yellow xmas__submit" data-xmas-submit>Quiero mi regalo</button>
           <p class="xmas__status" data-xmas-status role="alert"></p>
           <p class="xmas__note">Sin carbón, sin spam y sin villancicos. Dos o tres correos a la semana. Baja cuando quieras.</p>
-          <p class="xmas__legal">
+          <details class="xmas__legal">
+            <summary><span>Información legal y protección de datos.</span></summary>
             <strong>Responsable:</strong>{' '}POYAGORDA (ver <a href="/aviso-legal" target="_blank">Aviso legal</a>).{' '}
             <strong>Finalidad:</strong>{' '}enviarte la newsletter.{' '}
             <strong>Legitimación:</strong>{' '}tu consentimiento.{' '}
             <strong>Destinatarios:</strong>{' '}{newsletterProcessor.name}.{' '}
             <strong>Derechos:</strong>{' '}en <a href={`mailto:${legal.email}`}>{legal.email}</a>. Más info en la <a href="/privacidad" target="_blank">Política de Privacidad</a>.
-          </p>
+          </details>
         </form>
-        <button type="button" class="xmas__link" data-xmas-close>Paso, sigo sin regalos</button>
       </div>
 
       <div class="xmas__done" data-xmas-done hidden>
@@ -608,14 +610,52 @@ const { open = false } = Astro.props;
   }
 
   .xmas__note {
-    font-size: 12px;
-    color: rgb(243 242 236 / 0.6);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.85);
+    text-align: center;
+  }
+
+  .xmas__slide--form .xmas__text {
+    margin-top: 14px;
+  }
+
+  .xmas__slide--form .xmas__text + .xmas__text {
+    margin-top: 10px;
+  }
+
+  .xmas__slide--form .xmas__text strong {
+    color: var(--white);
   }
 
   .xmas__legal {
     font-size: 10.5px;
     line-height: 1.5;
-    color: rgb(243 242 236 / 0.45);
+    color: rgb(243 242 236 / 0.55);
+    text-align: center;
+  }
+
+  .xmas__legal summary {
+    display: inline-block;
+    min-height: 32px;
+    padding: 6px 4px;
+    font-size: 12.5px;
+    color: rgb(243 242 236 / 0.85);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .xmas__legal summary span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .xmas__legal summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .xmas__legal[open] summary {
+    margin-bottom: 4px;
   }
 
   .xmas__legal strong {
@@ -649,8 +689,21 @@ const { open = false } = Astro.props;
     }
 
     .xmas__slide--form .xmas__form {
-      margin-top: 16px;
-      gap: 10px;
+      margin-top: 14px;
+      gap: 9px;
+    }
+
+    .xmas__slide--form .xmas__text {
+      margin-top: 10px;
+    }
+
+    .xmas__slide--form .xmas__text + .xmas__text {
+      margin-top: 6px;
+    }
+
+    .xmas__legal summary {
+      min-height: 0;
+      padding: 2px 4px;
     }
 
     .xmas__slide--form .xmas__input {
