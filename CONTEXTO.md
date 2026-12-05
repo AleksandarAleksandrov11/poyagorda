@@ -138,7 +138,7 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 ## 4. Correo de confirmación (doble opt-in)
 
 - Asunto: **"Confirma que quieres entrar"**. Remitente: **POYAGORDA <marketing@poyagorda.com>**. Respuestas a cuentanos@poyagorda.com.
-- Diseño negro y amarillo: "Último paso. **Casi dentro. Falta un clic.**" / "Has pedido entrar en POYAGORDA. Podríamos seguir haciéndote preguntas, pero preferimos que empieces a hacértelas tú. El resto te lo contamos por aquí. Confirma que este email es tuyo. Si no lo haces, no existes." Botón **"Meterme dentro"**. Pie sin datos personales del titular.
+- Diseño negro y amarillo: "Último paso. **Casi dentro. Falta un clic.**" / "Nos gustan los curiosos. Los bots, no tanto." / "Confirma que este correo es tuyo y empezamos a contarte cosas sobre el marketing o la vida, que para el caso es lo mismo." Botón **"Soy humano. Que yo sepa."** (oscuro con borde y letras amarillas, para que el modo oscuro de Gmail no lo estropee). Pie sin datos personales del titular.
 - Plantilla en `emails/confirmacion.html`. Los fondos llevan degradado para que el modo oscuro de Gmail en iPhone no invierta los colores.
 - El enlace caduca a las 48 horas. El contacto solo entra en la lista al pulsar el botón.
 
