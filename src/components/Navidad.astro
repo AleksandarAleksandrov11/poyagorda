@@ -129,7 +129,6 @@ const { open = false } = Astro.props;
         <p class="xmas__text" data-done-text>
           Te acabamos de mandar un correo. Ábrelo y confirma, o ni Papá Noel te salva. Mira en spam, que nos conocemos.
         </p>
-        <button type="button" class="xmas__btn xmas__btn--yellow" data-xmas-close>Ver qué más hay por aquí</button>
       </div>
     </section>
   </div>
@@ -518,6 +517,12 @@ const { open = false } = Astro.props;
     width: 100%;
   }
 
+  /* Pantalla final: nada que distraiga de ir al correo. */
+  .xmas.is-finished .xmas__skip,
+  .xmas.is-finished .xmas__nav {
+    visibility: hidden;
+  }
+
   .xmas__done[hidden],
   .xmas__form-wrap[hidden] {
     display: none;
@@ -827,7 +832,10 @@ const { open = false } = Astro.props;
       document.addEventListener('pointerdown', () => (keyboard = false));
 
       const stage = root.querySelector<HTMLElement>('.xmas__stage')!;
+      // Tras apuntarse no se puede navegar: que se vayan al correo, sin distracciones.
+      let finished = false;
       const show = (i: number) => {
+        if (finished) return;
         const prevIdx = current;
         current = Math.max(0, Math.min(slides.length - 1, i));
         stage.scrollTop = 0;
@@ -927,6 +935,8 @@ const { open = false } = Astro.props;
           }
           root.querySelector<HTMLElement>('[data-form-wrap]')!.hidden = true;
           done.hidden = false;
+          finished = true;
+          root.classList.add('is-finished');
           return;
         }
         track('subscribe_error', { code: res?.status ?? 0, origen: 'sudadera' });
@@ -949,7 +959,7 @@ const { open = false } = Astro.props;
         if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
         if (e.key === 'ArrowRight') show(current + 1);
         else if (e.key === 'ArrowLeft') show(current - 1);
-        else if (e.key === 'Escape') close();
+        else if (e.key === 'Escape' && !finished) close();
       });
 
       // Deslizar con el dedo
