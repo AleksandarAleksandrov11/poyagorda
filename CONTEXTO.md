@@ -129,7 +129,7 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 
 ### Otras páginas
 - `/aviso-legal`, `/privacidad`, `/cookies`, `/condiciones` (condiciones de la newsletter). Encabezados con guiño ("La parte aburrida. Pero obligatoria.") y contenido legal serio.
-- `/confirmado`: "Ya eres de los nuestros."
+- `/confirmado`: "Ya eres de los nuestros." / "Humano y curioso. Buena combinación." / "A partir de ahora nos veremos por correo." / "Por cierto, si alguien te pregunta por qué lees a una agencia que se llama POYAGORDA, vas a tener que explicárselo tú." Botón "Me voy, de momento." (a la portada).
 - `/enlace-caducado`: "Llegas tarde." (enlace de confirmación caducado o inválido).
 - 404: "Aquí no hay una mierda."
 
