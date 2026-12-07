@@ -528,7 +528,11 @@ export function initGate() {
     if (fromShirt()) state.answers.origen = 'sudadera';
     else {
       try {
-        const o = sessionStorage.getItem('pg-origen');
+        let o = sessionStorage.getItem('pg-origen');
+        if (!o) {
+          const saved = JSON.parse(localStorage.getItem('pg-origen') || 'null') as { o?: string; t?: number } | null;
+          if (saved?.o && saved.t && Date.now() - saved.t < 7 * 24 * 60 * 60 * 1000) o = saved.o;
+        }
         if (o) state.answers.origen = o;
       } catch {
         /* sin almacenamiento */
