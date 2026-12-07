@@ -65,6 +65,7 @@ import { brand } from '../config/site';
       <p class="calle__title calle__title--y calle__title--md">Pero ese no<br />lo escanees.</p>
       <p class="calle__text">Aunque, visto lo visto, no sé para qué te decimos nada.</p>
       <p class="calle__text calle__text--i">Corre, que igual ya se ha ido.</p>
+      <a class="calle__btn calle__btn--link" href="/inicio" data-web>Vale. ¿Y vosotros qué hacéis?</a>
       <button type="button" class="calle__back" data-go="1">&lsaquo; Volver</button>
     </div>
   </div>
@@ -247,6 +248,14 @@ import { brand } from '../config/site';
     transition: transform 0.2s var(--ease-out);
   }
 
+  .calle__btn--link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+  }
+
   .calle__btn:active {
     transform: scale(0.98);
   }
@@ -367,6 +376,18 @@ import { brand } from '../config/site';
     .calle__out {
       min-height: 48px;
     }
+
+    .calle__back {
+      margin-top: 4px;
+    }
+
+    [data-step='2'] .calle__title--sm {
+      margin-bottom: 0.3em;
+    }
+
+    [data-step='2'] .calle__text + .calle__text {
+      margin-top: 8px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -414,6 +435,8 @@ import { brand } from '../config/site';
     root.querySelectorAll<HTMLElement>('[data-social]').forEach((a) =>
       a.addEventListener('click', () => track('calle_red', { red: a.dataset.social || '' })),
     );
+
+    root.querySelector('[data-web]')?.addEventListener('click', () => track('calle_web'));
 
     track('calle_abre');
   }
