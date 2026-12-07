@@ -8,6 +8,7 @@
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import confirmationHtml from '../../emails/confirmacion.html?raw';
+import welcomeShirtHtml from '../../emails/bienvenida-sudadera.html?raw';
 
 export interface Subscriber {
   email: string;
@@ -46,7 +47,13 @@ interface ConfirmPayload {
   e: string;
   n: string;
   t: number;
+  /** Origen del alta (p. ej. 'sudadera'). Decide qué bienvenida recibe al confirmar. */
+  o?: string;
 }
+
+/** Orígenes que reciben la bienvenida de la sudadera. */
+const SHIRT_ORIGINS = ['sudadera', 'sudadera-negra'];
+export const isShirtOrigin = (o?: string) => Boolean(o && SHIRT_ORIGINS.includes(o));
 
 export function signToken(payload: ConfirmPayload, secret: string): string {
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
@@ -70,8 +77,11 @@ export function verifyToken(token: string, secret: string): ConfirmPayload | nul
   }
 }
 
-/** Añade el contacto a la lista. Se llama solo cuando el usuario ha pulsado el enlace del correo. */
-export async function confirmBrevoContact(email: string, name: string, env: Env): Promise<void> {
+/**
+ * Añade el contacto a la lista. Se llama solo cuando el usuario ha pulsado el enlace del correo.
+ * Devuelve true si es nuevo (201) y false si ya existía (204), para no repetir la bienvenida.
+ */
+export async function confirmBrevoContact(email: string, name: string, env: Env): Promise<boolean> {
   const apiKey = required(env, 'BREVO_API_KEY');
   const listId = Number(required(env, 'BREVO_LIST_ID'));
   const attributes: Record<string, string> = {};
@@ -84,6 +94,27 @@ export async function confirmBrevoContact(email: string, name: string, env: Env)
   if (res.status !== 201 && res.status !== 204) {
     throw new ProviderError(`Brevo confirm ${res.status}`, await res.text().catch(() => ''));
   }
+  return res.status === 201;
+}
+
+/** Bienvenida para quien se apunta desde una sudadera. Las respuestas llegan a BREVO_REPLY_TO. */
+export async function sendShirtWelcome(email: string, env: Env): Promise<void> {
+  const apiKey = required(env, 'BREVO_API_KEY');
+  const replyTo = env.BREVO_REPLY_TO || 'cuentanos@poyagorda.com';
+  const res = await fetch(`${apiBase(env)}/smtp/email`, {
+    method: 'POST',
+    headers: { 'api-key': apiKey, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'POYAGORDA', email: env.BREVO_SENDER_EMAIL || 'marketing@poyagorda.com' },
+      to: [{ email }],
+      replyTo: { email: replyTo },
+      subject: 'Con lo tranquilo que ibas por la calle...',
+      htmlContent: welcomeShirtHtml,
+      headers: { 'List-Unsubscribe': `<mailto:${replyTo}?subject=Baja>` },
+      tags: ['bienvenida-sudadera'],
+    }),
+  });
+  if (res.status !== 201) throw new ProviderError(`Brevo welcome ${res.status}`, await res.text().catch(() => ''));
 }
 
 async function brevo(sub: Subscriber, env: Env, siteUrl: string): Promise<SubscribeStatus> {
@@ -97,7 +128,7 @@ async function brevo(sub: Subscriber, env: Env, siteUrl: string): Promise<Subscr
 
   // Doble opt-in propio: correo con nuestro diseño y enlace firmado. No necesita plantilla DOI de Brevo.
   if (env.CONFIRM_SECRET && !templateId) {
-    const token = signToken({ e: sub.email, n: sub.name, t: Date.now() }, env.CONFIRM_SECRET);
+    const token = signToken({ e: sub.email, n: sub.name, t: Date.now(), o: sub.answers.origen || undefined }, env.CONFIRM_SECRET);
     const link = new URL(`/api/confirm?t=${token}`, siteUrl).toString();
     const html = confirmationHtml.replaceAll('{{ params.DOIurl }}', link);
     const res = await fetch(`${apiBase(env)}/smtp/email`, {

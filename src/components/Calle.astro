@@ -470,6 +470,12 @@ import { brand } from '../config/site';
 
     root.querySelector('[data-web]')?.addEventListener('click', () => track('calle_web'));
 
+    try {
+      sessionStorage.setItem('pg-origen', 'sudadera-negra');
+    } catch {
+      /* sin almacenamiento: el alta irá sin origen */
+    }
+
     track('calle_abre');
   }
 </script>
