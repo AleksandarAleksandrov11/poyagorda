@@ -7,6 +7,45 @@ import Base from '../layouts/Base.astro';
 import Calle from '../components/Calle.astro';
 ---
 
-<Base bare title="POYAGORDA." description="Reconoce que te habría jodido quedarte con la duda.">
+<Base
+  bare
+  noindex
+  canonicalPath="/inicio"
+  title="POYAGORDA."
+  description="Reconoce que te habría jodido quedarte con la duda."
+>
+  <!--
+    La raíz es la experiencia del QR de la sudadera negra. El resto del mundo va a /inicio:
+    quien llega desde otra web (Google, Instagram...) o ya la vio otro día. Va en <head>
+    para redirigir antes de pintar nada.
+  -->
+  <script is:inline slot="head">
+    (function () {
+      try {
+        var host = location.hostname.replace(/^www\./, '');
+        var ref = document.referrer;
+        var external = false;
+        if (ref) {
+          try {
+            external = new URL(ref).hostname.replace(/^www\./, '') !== host;
+          } catch (e) {}
+        }
+        var seen = false;
+        var thisVisit = false;
+        try {
+          seen = localStorage.getItem('pg-calle') === '1';
+          thisVisit = sessionStorage.getItem('pg-calle') === '1';
+        } catch (e) {}
+        if (external || (seen && !thisVisit)) {
+          location.replace('/inicio' + location.hash);
+          return;
+        }
+        try {
+          localStorage.setItem('pg-calle', '1');
+          sessionStorage.setItem('pg-calle', '1');
+        } catch (e) {}
+      } catch (e) {}
+    })();
+  </script>
   <Calle />
 </Base>
