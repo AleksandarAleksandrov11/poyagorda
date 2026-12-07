@@ -470,8 +470,11 @@ import { brand } from '../config/site';
 
     root.querySelector('[data-web]')?.addEventListener('click', () => track('calle_web'));
 
+    // Marca de origen: dura 7 días, para que la bienvenida de la sudadera llegue aunque se
+    // apunte más tarde o desde otra pestaña.
     try {
       sessionStorage.setItem('pg-origen', 'sudadera-negra');
+      localStorage.setItem('pg-origen', JSON.stringify({ o: 'sudadera-negra', t: Date.now() }));
     } catch {
       /* sin almacenamiento: el alta irá sin origen */
     }
