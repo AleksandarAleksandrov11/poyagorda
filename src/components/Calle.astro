@@ -1,15 +1,15 @@
 ---
 /**
- * Experiencia del QR de la sudadera negra (poyagorda.com). Tres pantallas a pantalla completa,
- * sin revelar todavía que somos una agencia de marketing. La web está en /inicio.
+ * Experiencia del QR de la sudadera negra (poyagorda.com). Tres pantallas de historia y una cuarta
+ * con el correo (origen 'sudadera-negra'), como en Papá Noel. La web está en /inicio.
  */
-import { brand } from '../config/site';
+import { brand, legal, newsletterProcessor, CONSENT_VERSION } from '../config/site';
 ---
 
 <section class="calle" data-calle aria-label="POYAGORDA">
   <header class="calle__top">
     <span class="calle__p" aria-label="POYAGORDA">P<span class="calle__dot"></span></span>
-    <div class="calle__dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+    <div class="calle__dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
   </header>
 
   <div class="calle__stage">
@@ -65,8 +65,63 @@ import { brand } from '../config/site';
       <p class="calle__title calle__title--y calle__title--md">Pero ese no<br />lo escanees.</p>
       <p class="calle__text">Aunque, visto lo visto, no sé para qué te decimos nada.</p>
       <p class="calle__text calle__text--i">Corre, que igual ya se ha ido.</p>
-      <a class="calle__btn calle__btn--link" href="/inicio" data-web><span>Vale. ¿Y vosotros qué hacéis?</span><span class="calle__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></a>
+      <button type="button" class="calle__btn calle__btn--link" data-go="3"><span>Vale. ¿Y vosotros qué hacéis?</span><span class="calle__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></button>
       <button type="button" class="calle__back" data-go="1">&lsaquo; Volver</button>
+    </div>
+
+    <!-- 4: el correo, aquí mismo (como en Papá Noel) -->
+    <div class="calle__slide is-gone" data-step="3">
+      <div class="calle__form-wrap" data-form-wrap>
+        <h2 class="calle__title">Te lo contamos<br />por correo.</h2>
+        <p class="calle__title calle__title--y calle__title--md">Si te quedas.</p>
+        <p class="calle__text">
+          Dos o tres veces por semana, historias que no vamos a publicar en ningún sitio. Y alguna que otra verdad
+          incómoda.
+        </p>
+        <form class="calle__form" data-calle-form novalidate data-consent-version={CONSENT_VERSION}>
+          <label class="sr-only" for="calle-email">Tu email</label>
+          <input
+            id="calle-email"
+            class="calle__input"
+            type="email"
+            name="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="254"
+            enterkeyhint="send"
+            placeholder="Tu correo electrónico"
+          />
+          <div class="calle__hp" aria-hidden="true">
+            <label>Web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <label class="calle__check">
+            <input type="checkbox" name="consent" />
+            <span>Tengo 18 años o más, acepto la <a href="/privacidad" target="_blank">Política de Privacidad</a>{' '}y las{' '}<a href="/condiciones" target="_blank">Condiciones</a>, y quiero recibir la newsletter de POYAGORDA.</span>
+          </label>
+          <button type="submit" class="calle__btn calle__submit" data-calle-submit><span>Me quedo</span><span class="calle__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></button>
+          <p class="calle__status" data-calle-status role="alert"></p>
+          <p class="calle__note">Sin spam. Baja cuando quieras.</p>
+          <details class="calle__legal-info">
+            <summary><span>Información legal y protección de datos.</span></summary>
+            <strong>Responsable:</strong>{' '}POYAGORDA (ver <a href="/aviso-legal" target="_blank">Aviso legal</a>).{' '}
+            <strong>Finalidad:</strong>{' '}enviarte la newsletter.{' '}
+            <strong>Legitimación:</strong>{' '}tu consentimiento.{' '}
+            <strong>Destinatarios:</strong>{' '}{newsletterProcessor.name}.{' '}
+            <strong>Derechos:</strong>{' '}en <a href={`mailto:${legal.email}`}>{legal.email}</a>. Más info en la <a href="/privacidad" target="_blank">Política de Privacidad</a>.
+          </details>
+        </form>
+        <a class="calle__webl" href="/inicio" data-web>O echa un ojo a la web</a>
+        <button type="button" class="calle__back" data-go="2">&lsaquo; Volver</button>
+      </div>
+
+      <div class="calle__done" data-calle-done hidden>
+        <h2 class="calle__title" data-done-title>Casi dentro.</h2>
+        <p class="calle__text" data-done-text>
+          Te acabamos de mandar un correo. Ábrelo y confirma, o no existes. Mira en spam, que nos conocemos.
+        </p>
+      </div>
     </div>
   </div>
 
@@ -354,6 +409,159 @@ import { brand } from '../config/site';
     color: var(--muted);
   }
 
+  /* Formulario (pantalla 4) */
+  .calle__form-wrap,
+  .calle__done {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calle__done[hidden],
+  .calle__form-wrap[hidden] {
+    display: none;
+  }
+
+  .calle__form {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .calle__input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1.5px solid var(--dim);
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.04);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    caret-color: var(--yellow);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .calle__input:focus {
+    border-color: var(--yellow);
+  }
+
+  .calle__input::placeholder {
+    color: var(--muted);
+  }
+
+  .calle__check {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    align-items: start;
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.85);
+    cursor: pointer;
+  }
+
+  .calle__check input {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--yellow);
+  }
+
+  .calle__check.is-wrong {
+    color: var(--yellow);
+    animation: calle-shake 0.4s ease;
+  }
+
+  @keyframes calle-shake {
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+
+  .calle__check a,
+  .calle__legal-info a {
+    color: var(--yellow);
+  }
+
+  .calle__submit {
+    margin-top: 2px;
+    width: 100%;
+  }
+
+  .calle__submit[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .calle__status {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--yellow);
+  }
+
+  .calle__status:empty {
+    display: none;
+  }
+
+  .calle__note {
+    font-size: 13px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .calle__legal-info {
+    font-size: 10.5px;
+    line-height: 1.5;
+    text-align: center;
+    color: rgb(243 242 236 / 0.55);
+  }
+
+  .calle__legal-info summary {
+    display: inline-block;
+    padding: 2px 4px;
+    font-size: 12.5px;
+    color: rgb(243 242 236 / 0.75);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .calle__legal-info summary span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .calle__legal-info summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .calle__webl {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .calle__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Tras apuntarse: nada que distraiga de ir al correo. */
+  .calle.is-finished .calle__dots,
+  .calle.is-finished .calle__legal {
+    visibility: hidden;
+  }
+
   .calle__legal {
     display: flex;
     justify-content: center;
@@ -432,6 +640,7 @@ import { brand } from '../config/site';
 
 <script>
   import { track } from '../scripts/consent';
+  import { EMAIL_RE, TYPO_DOMAINS, BAD_EMAIL } from '../scripts/gate';
 
   const root = document.querySelector<HTMLElement>('[data-calle]');
   if (root) {
@@ -439,8 +648,9 @@ import { brand } from '../config/site';
     const dots = Array.from(root.querySelectorAll<HTMLElement>('.calle__dots span'));
     let current = 0;
 
+    let finished = false;
     const go = (i: number) => {
-      if (i === current) return;
+      if (i === current || finished) return;
       current = i;
       slides.forEach((s, k) => {
         s.classList.toggle('is-on', k === i);
@@ -469,6 +679,91 @@ import { brand } from '../config/site';
     );
 
     root.querySelector('[data-web]')?.addEventListener('click', () => track('calle_web'));
+
+    // Formulario de la pantalla 4
+    const openedAt = performance.now();
+    const form = root.querySelector<HTMLFormElement>('[data-calle-form]');
+    if (form) {
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+      const box = form.querySelector<HTMLInputElement>('input[name="consent"]')!;
+      const boxLabel = box.closest('label')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-calle-submit]')!;
+      const label = submit.querySelector('span')!;
+      const status = form.querySelector<HTMLElement>('[data-calle-status]')!;
+      let bad = 0;
+      box.addEventListener('change', () => boxLabel.classList.remove('is-wrong'));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        status.textContent = '';
+        const email = emailInput.value.trim().toLowerCase();
+        if (!EMAIL_RE.test(email) || email.length > 254) {
+          status.textContent = BAD_EMAIL[Math.min(bad++, BAD_EMAIL.length - 1)];
+          emailInput.focus();
+          return;
+        }
+        const [user, domain] = email.split('@');
+        if (TYPO_DOMAINS[domain]) {
+          emailInput.value = `${user}@${TYPO_DOMAINS[domain]}`;
+          status.textContent = `¿${domain}? Querrás decir ${TYPO_DOMAINS[domain]}, figura. Te lo he corregido. Dale otra vez.`;
+          emailInput.focus();
+          return;
+        }
+        if (!box.checked) {
+          boxLabel.classList.remove('is-wrong');
+          void boxLabel.offsetWidth;
+          boxLabel.classList.add('is-wrong');
+          status.textContent = 'Sin marcar la casilla no hay nada que hacer. Es la ley, no nos mires así.';
+          return;
+        }
+        submit.disabled = true;
+        label.textContent = 'Un segundo...';
+        let res: Response | null = null;
+        let data: { ok?: boolean; status?: string } = {};
+        try {
+          res = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              name: '',
+              answers: { origen: 'sudadera-negra' },
+              consent: true,
+              consentVersion: form.dataset.consentVersion || '',
+              website: (form.querySelector<HTMLInputElement>('input[name="website"]')?.value || '').trim(),
+              elapsed: Math.round(performance.now() - openedAt),
+            }),
+          });
+          data = await res.json().catch(() => ({}));
+        } catch {
+          res = null;
+        }
+        if (res?.ok && data.ok) {
+          track('subscribe', { status: data.status || 'subscribed', origen: 'sudadera-negra' });
+          const done = root.querySelector<HTMLElement>('[data-calle-done]')!;
+          if (data.status === 'exists') {
+            done.querySelector('[data-done-title]')!.textContent = 'Ya estabas dentro.';
+            done.querySelector('[data-done-text]')!.textContent =
+              'Este email ya estaba en la lista, pesado. Si no te llega nada, mira en spam.';
+          }
+          root.querySelector<HTMLElement>('[data-form-wrap]')!.hidden = true;
+          done.hidden = false;
+          finished = true;
+          root.classList.add('is-finished');
+          window.scrollTo({ top: 0 });
+          return;
+        }
+        track('subscribe_error', { code: res?.status ?? 0, origen: 'sudadera-negra' });
+        status.textContent =
+          res?.status === 429
+            ? 'Para el carro. Demasiados intentos. Vuelve en un rato.'
+            : res?.status === 400
+              ? 'Algo no cuadra. Revisa el email y dale otra vez.'
+              : 'Se nos ha roto algo. No es culpa tuya (esta vez). Dale otra vez.';
+        submit.disabled = false;
+        label.textContent = 'Me quedo';
+      });
+    }
 
     // Marca de origen: dura 7 días, para que la bienvenida de la sudadera llegue aunque se
     // apunte más tarde o desde otra pestaña.
