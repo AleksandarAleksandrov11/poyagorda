@@ -1,0 +1,420 @@
+---
+/**
+ * Experiencia del QR de la sudadera negra (poyagorda.com). Tres pantallas a pantalla completa,
+ * sin revelar todavía que somos una agencia de marketing. La web está en /inicio.
+ */
+import { brand } from '../config/site';
+---
+
+<section class="calle" data-calle aria-label="POYAGORDA">
+  <header class="calle__top">
+    <span class="calle__p" aria-label="POYAGORDA">P<span class="calle__dot"></span></span>
+    <div class="calle__dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+  </header>
+
+  <div class="calle__stage">
+    <!-- 1 -->
+    <div class="calle__slide is-on" data-step="0">
+      <h1 class="calle__title">Joder.</h1>
+      <p class="calle__title calle__title--y">Eras curioso<br />de verdad.</p>
+      <p class="calle__text">Acabas de escanearle la espalda a un desconocido en mitad de la calle.</p>
+      <p class="calle__text">Reconoce que te habría jodido quedarte con la duda.</p>
+      <button type="button" class="calle__btn" data-go="1">A ver qué coño es esto</button>
+      <button type="button" class="calle__link" data-nope>O sigue con tu vida.</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="calle__slide is-gone" data-step="1">
+      <h2 class="calle__title">Estamos empezando.</h2>
+      <p class="calle__title calle__title--y calle__title--md">
+        De momento nos sigue más gente por la calle que en Instagram.
+      </p>
+      <p class="calle__text">
+        No tenemos miles de seguidores, pero hemos conseguido que saques el móvil sin decirte una sola palabra.
+      </p>
+      <p class="calle__text">Si quieres ver qué será lo próximo...</p>
+      <div class="calle__social">
+        <a class="calle__out" href={brand.instagram} target="_blank" rel="noopener noreferrer" data-social="instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="0.7" fill="currentColor" stroke="none"></circle>
+          </svg>
+          Instagram
+        </a>
+        {
+          brand.tiktok && (
+            <a class="calle__out" href={brand.tiktok} target="_blank" rel="noopener noreferrer" data-social="tiktok">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.4 2.6 2.2 4.3 5 4.6"></path>
+              </svg>
+              TikTok
+            </a>
+          )
+        }
+      </div>
+      <p class="calle__note">Tenemos tan pocos seguidores que igual hasta nos damos cuenta.</p>
+      <button type="button" class="calle__btn" data-go="2">¿Y si seguimos jugando?</button>
+      <button type="button" class="calle__back" data-go="0">&lsaquo; Volver</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="calle__slide is-gone" data-step="2">
+      <p class="calle__title calle__title--sm">Ah, se nos olvidaba.</p>
+      <h2 class="calle__title">¿Ves al <span class="calle__y">gilipollas</span><br />que tengo al lado?</h2>
+      <p class="calle__text">Sí, el de la sudadera de Papá Noel.</p>
+      <p class="calle__text">También es de los nuestros. Su QR esconde otra historia.</p>
+      <p class="calle__title calle__title--y calle__title--md">Pero ese no<br />lo escanees.</p>
+      <p class="calle__text">Aunque, visto lo visto, no sé para qué te decimos nada.</p>
+      <p class="calle__text calle__text--i">Corre, que igual ya se ha ido.</p>
+      <button type="button" class="calle__back" data-go="1">&lsaquo; Volver</button>
+    </div>
+  </div>
+
+  <nav class="calle__legal" aria-label="Legal">
+    <a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a>
+  </nav>
+</section>
+
+<style>
+  .calle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: calc(20px + env(safe-area-inset-top, 0)) var(--gutter) calc(14px + env(safe-area-inset-bottom, 0));
+    background: radial-gradient(110% 70% at 50% 0%, #131313, var(--black) 70%);
+    overflow: hidden;
+  }
+
+  .calle__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+
+  .calle__p {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--white);
+  }
+
+  .calle__dot {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    margin-left: 0.05em;
+    border-radius: 50%;
+    background: var(--yellow);
+    animation: calle-pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes calle-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(249 222 49 / 0); }
+    50% { box-shadow: 0 0 0.35em 0.08em rgb(249 222 49 / 0.5); }
+  }
+
+  .calle__dots {
+    display: flex;
+    gap: 9px;
+    padding-top: 12px;
+  }
+
+  .calle__dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dim);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .calle__dots span.is-on {
+    background: var(--yellow);
+    transform: scale(1.15);
+  }
+
+  .calle__stage {
+    flex: 1;
+    display: grid;
+    width: min(100%, 560px);
+    margin: 0 auto;
+  }
+
+  .calle__slide {
+    grid-area: 1 / 1;
+    align-self: center;
+    align-self: safe center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px 0;
+  }
+
+  .calle__slide.is-gone {
+    display: none;
+  }
+
+  .calle__slide.is-on > * {
+    animation: calle-in 0.6s var(--ease-out) both;
+  }
+
+  .calle__slide.is-on > *:nth-child(2) { animation-delay: 0.08s; }
+  .calle__slide.is-on > *:nth-child(3) { animation-delay: 0.16s; }
+  .calle__slide.is-on > *:nth-child(4) { animation-delay: 0.24s; }
+  .calle__slide.is-on > *:nth-child(5) { animation-delay: 0.32s; }
+  .calle__slide.is-on > *:nth-child(6) { animation-delay: 0.4s; }
+  .calle__slide.is-on > *:nth-child(7) { animation-delay: 0.48s; }
+  .calle__slide.is-on > *:nth-child(n + 8) { animation-delay: 0.56s; }
+
+  @keyframes calle-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .calle__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 92%;
+    font-size: clamp(36px, 10vw, 58px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .calle__title + .calle__title {
+    margin-top: 0.45em;
+  }
+
+  .calle__title--y,
+  .calle__y {
+    color: var(--yellow);
+  }
+
+  .calle__title--md {
+    font-size: clamp(26px, 7.4vw, 42px);
+    line-height: 1.05;
+  }
+
+  .calle__title--sm {
+    font-size: clamp(20px, 5.6vw, 30px);
+    margin-bottom: 0.5em;
+  }
+
+  .calle__text {
+    margin-top: 18px;
+    font-size: clamp(17px, 4.6vw, 20px);
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.9);
+  }
+
+  .calle__title + .calle__text {
+    margin-top: 24px;
+  }
+
+  .calle__text + .calle__title {
+    margin-top: 26px;
+  }
+
+  .calle__text--i {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .calle__btn {
+    min-height: 56px;
+    margin-top: 30px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 900;
+    font-stretch: 105%;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .calle__btn:active {
+    transform: scale(0.98);
+  }
+
+  .calle__link,
+  .calle__back {
+    align-self: center;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+
+  .calle__back {
+    align-self: flex-start;
+    padding: 0;
+    margin-top: 14px;
+  }
+
+  .calle__social {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .calle__out {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    border: 1.5px solid var(--yellow);
+    border-radius: 6px;
+    color: var(--yellow);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .calle__out:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .calle__link:hover,
+    .calle__back:hover {
+      color: var(--white);
+    }
+  }
+
+  .calle__note {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .calle__legal {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 6px;
+  }
+
+  .calle__legal a {
+    font-size: 11px;
+    color: var(--dim);
+    text-decoration: none;
+  }
+
+  /* Móviles bajos: todo un poco más apretado. */
+  @media (max-height: 700px) {
+    .calle__slide {
+      padding: 14px 0;
+    }
+
+    .calle__title {
+      font-size: clamp(30px, 9vw, 44px);
+    }
+
+    .calle__title--md {
+      font-size: clamp(22px, 6.6vw, 34px);
+    }
+
+    .calle__text {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+
+    .calle__title + .calle__text {
+      margin-top: 16px;
+    }
+
+    .calle__text + .calle__title {
+      margin-top: 18px;
+    }
+
+    .calle__btn {
+      min-height: 50px;
+      margin-top: 20px;
+    }
+
+    .calle__social {
+      margin-top: 16px;
+      gap: 8px;
+    }
+
+    .calle__out {
+      min-height: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .calle__slide.is-on > *,
+    .calle__dot {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { track } from '../scripts/consent';
+
+  const root = document.querySelector<HTMLElement>('[data-calle]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('.calle__dots span'));
+    let current = 0;
+
+    const go = (i: number) => {
+      if (i === current) return;
+      current = i;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-on', k === i);
+        s.classList.toggle('is-gone', k !== i);
+      });
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      window.scrollTo({ top: 0 });
+      track('calle_paso', { paso: i + 1 });
+    };
+
+    root.querySelectorAll<HTMLElement>('[data-go]').forEach((b) =>
+      b.addEventListener('click', () => go(Number(b.dataset.go))),
+    );
+
+    // "O sigue con tu vida": no tan rápido.
+    const nope = root.querySelector<HTMLButtonElement>('[data-nope]');
+    nope?.addEventListener('click', () => {
+      nope.textContent = 'Ya, claro. Como si pudieras.';
+      nope.disabled = true;
+      track('calle_nope');
+      setTimeout(() => go(1), 1300);
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-social]').forEach((a) =>
+      a.addEventListener('click', () => track('calle_red', { red: a.dataset.social || '' })),
+    );
+
+    track('calle_abre');
+  }
+</script>

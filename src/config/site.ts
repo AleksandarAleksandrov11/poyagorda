@@ -12,7 +12,7 @@ export const brand = {
   instagram: 'https://www.instagram.com/somospoyagorda/',
   instagramHandle: '@somospoyagorda',
   /** Pon la URL de TikTok cuando exista. Si está vacía, no se muestra. */
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@somospoyagorda',
 };
 
 export const legal = {
