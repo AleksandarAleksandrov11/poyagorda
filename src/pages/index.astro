@@ -15,35 +15,19 @@ import Calle from '../components/Calle.astro';
   description="Reconoce que te habría jodido quedarte con la duda."
 >
   <!--
-    La raíz es la experiencia del QR de la sudadera negra. El resto del mundo va a /inicio:
-    quien llega desde otra web (Google, Instagram...) o ya la vio otro día. Va en <head>
-    para redirigir antes de pintar nada.
+    La raíz es la experiencia del QR de la sudadera negra. Quien llega desde otra web
+    (Google, Instagram...) va a /inicio. Quien abre la dirección sin venir de ningún sitio
+    (el QR) ve la experiencia, todas las veces. Va en <head> para redirigir antes de pintar.
   -->
   <script is:inline slot="head">
     (function () {
       try {
-        var host = location.hostname.replace(/^www\./, '');
         var ref = document.referrer;
-        var external = false;
-        if (ref) {
-          try {
-            external = new URL(ref).hostname.replace(/^www\./, '') !== host;
-          } catch (e) {}
-        }
-        var seen = false;
-        var thisVisit = false;
-        try {
-          seen = localStorage.getItem('pg-calle') === '1';
-          thisVisit = sessionStorage.getItem('pg-calle') === '1';
-        } catch (e) {}
-        if (external || (seen && !thisVisit)) {
+        if (!ref) return;
+        var host = location.hostname.replace(/^www\./, '');
+        if (new URL(ref).hostname.replace(/^www\./, '') !== host) {
           location.replace('/inicio' + location.hash);
-          return;
         }
-        try {
-          localStorage.setItem('pg-calle', '1');
-          sessionStorage.setItem('pg-calle', '1');
-        } catch (e) {}
       } catch (e) {}
     })();
   </script>
