@@ -12,6 +12,8 @@ interface Props {
   /** Ruta canónica si no es la propia (p. ej. /navidad apunta a la portada). */
   canonicalPath?: string;
   home?: boolean;
+  /** Sin cabecera ni pie (experiencias a pantalla completa). */
+  bare?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   noindex = false,
   canonicalPath,
   home = false,
+  bare = false,
 } = Astro.props;
 
 const canonical = new URL(canonicalPath ?? (Astro.url.pathname === '/index' ? '/' : Astro.url.pathname), Astro.site);
@@ -74,11 +77,11 @@ const jsonLd = {
   </head>
   <body class:list={[{ 'is-home': home }]}>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header home={home} />
+    {!bare && <Header home={home} />}
     <main id="contenido">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
     <CookieBanner />
   </body>
 </html>

@@ -242,3 +242,15 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 ## 10. Dominio principal
 
 En Vercel, un dominio redirige al otro (con la ruta incluida, así que `/navidad` funciona en los dos). La dirección canónica del código debe coincidir con el dominio principal de Vercel; se define en `astro.config.mjs`.
+
+## 11. Sudadera negra y estructura de direcciones (desde el 7/12/2026)
+
+- **`poyagorda.com/`** (QR de la sudadera negra, que apunta a la raíz): experiencia de 3 pantallas, sin cabecera ni pie y sin revelar que somos una agencia (`src/components/Calle.astro`).
+  1. "Joder." / "**Eras curioso de verdad.**" / "Acabas de escanearle la espalda a un desconocido en mitad de la calle." / "Reconoce que te habría jodido quedarte con la duda." → "A ver qué coño es esto". Debajo, "O sigue con tu vida.", que contesta "Ya, claro. Como si pudieras." y pasa a la 2.
+  2. "Estamos empezando." / "**De momento nos sigue más gente por la calle que en Instagram.**" / "No tenemos miles de seguidores, pero hemos conseguido que saques el móvil sin decirte una sola palabra." / "Si quieres ver qué será lo próximo..." Botones Instagram y TikTok. "Tenemos tan pocos seguidores que igual hasta nos damos cuenta." → "¿Y si seguimos jugando?"
+  3. "Ah, se nos olvidaba." / "¿Ves al **gilipollas** que tengo al lado?" / "Sí, el de la sudadera de Papá Noel." / "También es de los nuestros. Su QR esconde otra historia." / "**Pero ese no lo escanees.**" / "Aunque, visto lo visto, no sé para qué te decimos nada." / "Corre, que igual ya se ha ido."
+- **`/inicio`**: la web de siempre (portada, linterna, terminal). Todos los enlaces internos (logo, legales, confirmación, 404) llevan aquí.
+- **`/navidad`** (QR de Papá Noel): "Saltar" lleva a `/inicio`, nunca a la raíz.
+- TikTok: https://www.tiktok.com/@somospoyagorda
+- Cuando acabe la campaña de la sudadera negra, se devuelve la web a la raíz: `src/pages/index.astro` vuelve a ser como `src/pages/inicio.astro`.
+
