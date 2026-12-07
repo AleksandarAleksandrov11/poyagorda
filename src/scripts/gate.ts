@@ -526,6 +526,14 @@ export function initGate() {
     startedAt = performance.now();
     track('gate_start', fromShirt() ? { origen: 'sudadera' } : undefined);
     if (fromShirt()) state.answers.origen = 'sudadera';
+    else {
+      try {
+        const o = sessionStorage.getItem('pg-origen');
+        if (o) state.answers.origen = o;
+      } catch {
+        /* sin almacenamiento */
+      }
+    }
 
     await print('conectando con el sótano...', 'sys');
     await printAll(fromShirt() ? INTRO_SUDADERA : INTRO);

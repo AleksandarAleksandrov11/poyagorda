@@ -255,3 +255,11 @@ En Vercel, un dominio redirige al otro (con la ruta incluida, así que `/navidad
 - TikTok: https://www.tiktok.com/@somospoyagorda
 - Cuando acabe la campaña de la sudadera negra, se devuelve la web a la raíz: `src/pages/index.astro` vuelve a ser como `src/pages/inicio.astro`.
 
+## 12. Correo de bienvenida de las sudaderas (desde el 8/12/2026)
+
+- Al confirmar el correo, quien viene de una sudadera (la de Papá Noel o la negra) recibe un segundo correo: asunto **"Con lo tranquilo que ibas por la calle..."**, titular "Te vamos a confesar una cosa." y el texto del cliente ("Cuando decidimos salir a la calle con un código QR en la espalda…"), firmado "Nos leemos pronto. / POYAGORDA. / Marketing con huevos." y con la PD del culo.
+- Archivo: `emails/bienvenida-sudadera.html`. Lo envía la propia web por la API de Brevo (no hay que configurar nada en Brevo). Solo a contactos nuevos: si alguien confirma dos veces, no se repite.
+- Las respuestas llegan a `cuentanos@poyagorda.com` (BREVO_REPLY_TO).
+- Quien se apunta desde la web normal no lo recibe (el texto habla de la sudadera).
+- Origen: `sudadera` (Papá Noel) o `sudadera-negra` (raíz → /inicio en la misma pestaña).
+
