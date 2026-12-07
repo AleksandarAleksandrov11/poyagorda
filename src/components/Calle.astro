@@ -19,7 +19,7 @@ import { brand } from '../config/site';
       <p class="calle__title calle__title--y">Eras curioso<br />de verdad.</p>
       <p class="calle__text">Acabas de escanearle la espalda a un desconocido en mitad de la calle.</p>
       <p class="calle__text">Reconoce que te habría jodido quedarte con la duda.</p>
-      <button type="button" class="calle__btn" data-go="1">A ver qué coño es esto</button>
+      <button type="button" class="calle__btn" data-go="1"><span>A ver qué coño es esto</span><span class="calle__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></button>
       <button type="button" class="calle__link" data-nope>O sigue con tu vida.</button>
     </div>
 
@@ -52,7 +52,7 @@ import { brand } from '../config/site';
         }
       </div>
       <p class="calle__note">Tenemos tan pocos seguidores que igual hasta nos damos cuenta.</p>
-      <button type="button" class="calle__btn" data-go="2">¿Y si seguimos jugando?</button>
+      <button type="button" class="calle__btn" data-go="2"><span>¿Y si seguimos jugando?</span><span class="calle__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></button>
       <button type="button" class="calle__back" data-go="0">&lsaquo; Volver</button>
     </div>
 
@@ -65,7 +65,7 @@ import { brand } from '../config/site';
       <p class="calle__title calle__title--y calle__title--md">Pero ese no<br />lo escanees.</p>
       <p class="calle__text">Aunque, visto lo visto, no sé para qué te decimos nada.</p>
       <p class="calle__text calle__text--i">Corre, que igual ya se ha ido.</p>
-      <a class="calle__btn calle__btn--link" href="/inicio" data-web>Vale. ¿Y vosotros qué hacéis?</a>
+      <a class="calle__btn calle__btn--link" href="/inicio" data-web><span>Vale. ¿Y vosotros qué hacéis?</span><span class="calle__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></a>
       <button type="button" class="calle__back" data-go="1">&lsaquo; Volver</button>
     </div>
   </div>
@@ -248,12 +248,43 @@ import { brand } from '../config/site';
     transition: transform 0.2s var(--ease-out);
   }
 
+  .calle__btn > span:first-child {
+    white-space: nowrap;
+  }
+
+  .calle__btn--link {
+    font-size: clamp(12px, 3.5vw, 15px);
+    letter-spacing: 0.02em;
+    padding: 0 14px;
+  }
+
   .calle__btn--link {
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     text-decoration: none;
+  }
+
+  .calle__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Flecha que empuja hacia la derecha para invitar a pulsar. */
+  .calle__arrow {
+    display: inline-flex;
+    flex: none;
+    animation: calle-nudge 1.4s ease-in-out infinite;
+  }
+
+  @keyframes calle-nudge {
+    0%, 55%, 100% { transform: translateX(0); }
+    70% { transform: translateX(7px); }
+    85% { transform: translateX(0); }
+    92% { transform: translateX(4px); }
   }
 
   .calle__btn:active {
@@ -392,6 +423,7 @@ import { brand } from '../config/site';
 
   @media (prefers-reduced-motion: reduce) {
     .calle__slide.is-on > *,
+    .calle__arrow,
     .calle__dot {
       animation: none;
     }
