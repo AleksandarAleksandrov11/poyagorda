@@ -10,7 +10,7 @@ const { home = false } = Astro.props;
 
 <header class:list={['site-header', { 'site-header--home': home }]} data-header>
   <div class="site-header__inner">
-    <a href="/inicio" class="site-header__logo" aria-label="POYAGORDA, ir al inicio">
+    <a href="/" class="site-header__logo" aria-label="POYAGORDA, ir al inicio">
       <Logo size="sm" />
     </a>
     <nav class="site-header__nav" aria-label="Principal">
@@ -28,7 +28,7 @@ const { home = false } = Astro.props;
         </svg>
         <span class="site-header__handle">{brand.instagramHandle}</span>
       </a>
-      <a class="btn site-header__cta" href="/inicio#entrar" data-enter>Entrar</a>
+      <a class="btn site-header__cta" href="/#entrar" data-enter>Entrar</a>
     </nav>
   </div>
 </header>
