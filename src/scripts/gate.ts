@@ -526,18 +526,6 @@ export function initGate() {
     startedAt = performance.now();
     track('gate_start', fromShirt() ? { origen: 'sudadera' } : undefined);
     if (fromShirt()) state.answers.origen = 'sudadera';
-    else {
-      try {
-        let o = sessionStorage.getItem('pg-origen');
-        if (!o) {
-          const saved = JSON.parse(localStorage.getItem('pg-origen') || 'null') as { o?: string; t?: number } | null;
-          if (saved?.o && saved.t && Date.now() - saved.t < 7 * 24 * 60 * 60 * 1000) o = saved.o;
-        }
-        if (o) state.answers.origen = o;
-      } catch {
-        /* sin almacenamiento */
-      }
-    }
 
     await print('conectando con el sótano...', 'sys');
     await printAll(fromShirt() ? INTRO_SUDADERA : INTRO);

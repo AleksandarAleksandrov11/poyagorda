@@ -52,7 +52,7 @@ interface ConfirmPayload {
 }
 
 /** Orígenes que reciben la bienvenida de la sudadera. */
-const SHIRT_ORIGINS = ['sudadera', 'sudadera-negra'];
+const SHIRT_ORIGINS = ['sudadera'];
 export const isShirtOrigin = (o?: string) => Boolean(o && SHIRT_ORIGINS.includes(o));
 
 export function signToken(payload: ConfirmPayload, secret: string): string {

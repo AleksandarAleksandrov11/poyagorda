@@ -243,24 +243,19 @@ Detalles comunes: si el email está mal, insulta ("Eso no es un email ni de coñ
 
 En Vercel, un dominio redirige al otro (con la ruta incluida, así que `/navidad` funciona en los dos). La dirección canónica del código debe coincidir con el dominio principal de Vercel; se define en `astro.config.mjs`.
 
-## 11. Sudadera negra y estructura de direcciones (desde el 7/12/2026)
+## 11. Estructura de direcciones (desde el 11/12/2026)
 
-- **`poyagorda.com/`** (QR de la sudadera negra, que apunta a la raíz): experiencia de 3 pantallas, sin cabecera ni pie y sin revelar que somos una agencia (`src/components/Calle.astro`).
-  1. "Joder." / "**Eras curioso de verdad.**" / "Acabas de escanearle la espalda a un desconocido en mitad de la calle." / "Reconoce que te habría jodido quedarte con la duda." → "A ver qué coño es esto". Debajo, "O sigue con tu vida.", que contesta "Ya, claro. Como si pudieras." y pasa a la 2.
-  2. "Estamos empezando." / "**De momento nos sigue más gente por la calle que en Instagram.**" / "No tenemos miles de seguidores, pero hemos conseguido que saques el móvil sin decirte una sola palabra." / "Si quieres ver qué será lo próximo..." Botones Instagram y TikTok. "Tenemos tan pocos seguidores que igual hasta nos damos cuenta." → "¿Y si seguimos jugando?"
-  3. "Ah, se nos olvidaba." / "¿Ves al **gilipollas** que tengo al lado?" / "Sí, el de la sudadera de Papá Noel." / "También es de los nuestros. Su QR esconde otra historia." / "**Pero ese no lo escanees.**" / "Aunque, visto lo visto, no sé para qué te decimos nada." / "Corre, que igual ya se ha ido." → botón "Vale. ¿Y vosotros qué hacéis?" que pasa a la pantalla 4.
-  4. "Te lo contamos por correo." / "**Si te quedas.**" / "Dos o tres veces por semana, historias que no vamos a publicar en ningún sitio. Y alguna que otra verdad incómoda." Email + casilla + botón **"Me quedo →"**, sin preguntas (como Papá Noel). Debajo, "O echa un ojo a la web" (a `/inicio`). Tras apuntarse: "Casi dentro.", sin botones. El alta va con origen `sudadera-negra`, así que al confirmar recibe la bienvenida de la sudadera.
-- **Quién ve la experiencia y quién va a `/inicio`:** no se puede distinguir un escaneo del QR de alguien que escribe la dirección, así que: quien llega desde otra web (Google, Instagram...) va directo a `/inicio`; quien abre la dirección sin venir de ningún sitio (QR o escrita a mano) ve la experiencia, todas las veces. La raíz está en "noindex" con canónica `/inicio` y fuera del sitemap, para que Google muestre `/inicio`.
-- **`/inicio`**: la web de siempre (portada, linterna, terminal). Todos los enlaces internos (logo, legales, confirmación, 404) llevan aquí.
-- **`/navidad`** (QR de Papá Noel): "Saltar" lleva a `/inicio`, nunca a la raíz.
+- **`poyagorda.com/`**: la web normal (portada, linterna, terminal), para todo el mundo, también para quien escanea el QR de la sudadera negra.
+- **`/navidad`** (QR de Papá Noel): la experiencia de Papá Noel encima de la web; "Saltar" la cierra y deja ver la web normal.
+- **`/inicio`** ya no existe: redirige a `/` (en `vercel.json`) por si alguien guardó el enlace.
+- Del 7 al 11/12 la raíz mostró una experiencia propia de la sudadera negra (pantallas "Joder. Eras curioso de verdad."…). Se quitó a petición del cliente; está en el historial de git (`src/components/Calle.astro`, commit 7fb2a31) por si se quiere recuperar.
 - TikTok: https://www.tiktok.com/@somospoyagorda
-- Cuando acabe la campaña de la sudadera negra, se devuelve la web a la raíz: `src/pages/index.astro` vuelve a ser como `src/pages/inicio.astro`.
 
 ## 12. Correo de bienvenida de las sudaderas (desde el 8/12/2026)
 
-- Al confirmar el correo, quien viene de una sudadera (la de Papá Noel o la negra) recibe un segundo correo: asunto **"Con lo tranquilo que ibas por la calle..."**, titular "Te vamos a confesar una cosa." y el texto del cliente ("Cuando decidimos salir a la calle con un código QR en la espalda…"), firmado "Nos leemos pronto. / POYAGORDA. / Marketing con huevos." y con la PD del culo.
+- Al confirmar el correo, quien se apunta desde `/navidad` (Papá Noel) recibe un segundo correo: asunto **"Con lo tranquilo que ibas por la calle..."**, titular "Te vamos a confesar una cosa." y el texto del cliente ("Cuando decidimos salir a la calle con un código QR en la espalda…"), firmado "Nos leemos pronto. / POYAGORDA. / Marketing con huevos." y con la PD del culo.
 - Archivo: `emails/bienvenida-sudadera.html`. Lo envía la propia web por la API de Brevo (no hay que configurar nada en Brevo). Solo a contactos nuevos: si alguien confirma dos veces, no se repite.
 - Las respuestas llegan a `cuentanos@poyagorda.com` (BREVO_REPLY_TO).
 - Quien se apunta desde la web normal no lo recibe (el texto habla de la sudadera).
-- Origen: `sudadera` (Papá Noel) o `sudadera-negra` (raíz → /inicio en la misma pestaña).
+- Origen: `sudadera` (Papá Noel). Quien escanea la sudadera negra llega a la web normal y no lo recibe.
 

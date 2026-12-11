@@ -898,13 +898,8 @@ const { open = false } = Astro.props;
         track('navidad_paso', { paso: current + 1 });
       };
 
-      // "Saltar" lleva a la web (/inicio). En la raíz está la experiencia de la otra sudadera,
-      // así que quien viene de Papá Noel nunca debe acabar ahí.
+      // "Saltar" cierra la experiencia y deja ver la web normal, que está debajo.
       const close = () => {
-        if (!location.pathname.startsWith('/inicio')) {
-          location.href = '/inicio';
-          return;
-        }
         root.hidden = true;
         document.documentElement.style.overflow = '';
         snow.stop();

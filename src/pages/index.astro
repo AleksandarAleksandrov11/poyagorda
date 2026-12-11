@@ -1,35 +1,14 @@
 ---
-/**
- * poyagorda.com: experiencia del QR de la sudadera negra (temporal).
- * La web normal está en /inicio.
- */
 import Base from '../layouts/Base.astro';
-import Calle from '../components/Calle.astro';
+import Hero from '../components/Hero.astro';
+import Spotlight from '../components/Spotlight.astro';
+import Gate from '../components/Gate.astro';
+import Navidad from '../components/Navidad.astro';
 ---
 
-<Base
-  bare
-  noindex
-  canonicalPath="/inicio"
-  title="POYAGORDA."
-  description="Reconoce que te habría jodido quedarte con la duda."
->
-  <!--
-    La raíz es la experiencia del QR de la sudadera negra. Quien llega desde otra web
-    (Google, Instagram...) va a /inicio. Quien abre la dirección sin venir de ningún sitio
-    (el QR) ve la experiencia, todas las veces. Va en <head> para redirigir antes de pintar.
-  -->
-  <script is:inline slot="head">
-    (function () {
-      try {
-        var ref = document.referrer;
-        if (!ref) return;
-        var host = location.hostname.replace(/^www\./, '');
-        if (new URL(ref).hostname.replace(/^www\./, '') !== host) {
-          location.replace('/inicio' + location.hash);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <Calle />
+<Base home>
+  <Hero />
+  <Spotlight />
+  <Gate />
+  <Navidad />
 </Base>
