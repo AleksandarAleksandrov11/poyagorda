@@ -20,7 +20,19 @@ const INTRO_SUDADERA = [
   'Rapidito, que se enfría el turrón.',
 ];
 
-const fromShirt = () => document.documentElement.dataset.origen === 'sudadera';
+/** Intro para quien llega desde el QR de la sudadera de Reyes. */
+const INTRO_REYES = [
+  'Vaya. Otro que pasa de los Reyes Magos.',
+  'Esto es un acceso restringido. Solo entra gente con huevos. O con ovarios, que aquí no discriminamos.',
+  'Rapidito, que se seca el roscón.',
+];
+
+/** Origen del QR de una sudadera ('sudadera' = Navidad, 'reyes' = Reyes), o '' si viene de la web. */
+const shirtOrigin = () => {
+  const o = document.documentElement.dataset.origen || '';
+  return o === 'sudadera' || o === 'reyes' ? o : '';
+};
+const fromShirt = () => shirtOrigin() !== '';
 
 const QUESTIONS: Question[] = [
   {
@@ -524,11 +536,11 @@ export function initGate() {
     const myRun = run;
     const alive = () => myRun === run;
     startedAt = performance.now();
-    track('gate_start', fromShirt() ? { origen: 'sudadera' } : undefined);
-    if (fromShirt()) state.answers.origen = 'sudadera';
+    track('gate_start', fromShirt() ? { origen: shirtOrigin() } : undefined);
+    if (fromShirt()) state.answers.origen = shirtOrigin();
 
     await print('conectando con el sótano...', 'sys');
-    await printAll(fromShirt() ? INTRO_SUDADERA : INTRO);
+    await printAll(shirtOrigin() === 'reyes' ? INTRO_REYES : fromShirt() ? INTRO_SUDADERA : INTRO);
     if (!alive()) return;
 
     // Primera pregunta: decide el camino.
@@ -625,7 +637,7 @@ export function initGate() {
       if (res.ok) {
         const status = res.status || 'subscribed';
         clearControls();
-        track('subscribe', { status, origen: fromShirt() ? 'sudadera' : 'web' });
+        track('subscribe', { status, origen: shirtOrigin() || 'web' });
         if (opts.withEmail) await print(`Apuntado: ${state.email}`, 'sys');
         await print('Hecho.', 'say');
         await print(

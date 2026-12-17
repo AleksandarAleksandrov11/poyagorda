@@ -28,7 +28,7 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
-      filter: (page) => !/\/(confirmado|enlace-caducado|navidad|404)$/.test(page),
+      filter: (page) => !/\/(confirmado|enlace-caducado|navidad|reyes|404)$/.test(page),
     }),
   ],
 });
