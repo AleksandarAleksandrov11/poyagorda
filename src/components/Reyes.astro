@@ -1,0 +1,1115 @@
+---
+/**
+ * Campaña de Reyes (sudadera azul con QR: "Los Reyes Magos me han dejado algo para ti").
+ * Se abre en /reyes. Tres pantallas con Baltasar cabreado y una cuarta con el correo.
+ */
+import { legal, newsletterProcessor, CONSENT_VERSION, reyes } from '../config/site';
+import Baltasar from './Baltasar.astro';
+
+interface Props {
+  open?: boolean;
+}
+const { open = false } = Astro.props;
+---
+
+<div
+  class="reyes"
+  data-reyes
+  data-open={open && reyes.activa ? 'true' : undefined}
+  data-active={reyes.activa ? 'true' : undefined}
+  hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Mensaje del rey Baltasar">
+  <canvas class="reyes__snow" data-stars aria-hidden="true"></canvas>
+
+  <div class="reyes__top">
+    <span class="reyes__tag">Mensaje de Baltasar</span>
+    <button type="button" class="reyes__skip" data-reyes-close>Saltar</button>
+  </div>
+
+  <div class="reyes__stage">
+    <!-- 1 -->
+    <section class="reyes__slide is-active" data-slide="0" aria-live="polite">
+      <Baltasar />
+      <h2 class="reyes__title reyes__title--first">¿Tú otra vez?</h2>
+      <p class="reyes__text">
+        Te he estado vigilando <strong>todo</strong> el año.<br />El gimnasio que pagas y no pisas. Los audios de cuatro minutos.
+      </p>
+      <p class="reyes__text">Y ahora vas escaneando espaldas de desconocidos.</p>
+      <p class="reyes__big">Lo tuyo es carbón. Del bueno.</p>
+      <button type="button" class="reyes__btn" data-next>Que me he portado bien</button>
+    </section>
+
+    <!-- 2 -->
+    <section class="reyes__slide is-gone" data-slide="1" aria-live="polite">
+      <p class="reyes__kicker">Ya, claro.</p>
+      <h2 class="reyes__title">Bueno, vale.</h2>
+      <p class="reyes__text">Melchor quería traerte calcetines. Gaspar, un pijama de franela.</p>
+      <p class="reyes__text">Les he dicho que ni de coña. Que ya está bien de regalos de mierda.</p>
+      <p class="reyes__text">Así que este año te traigo algo que no se puede envolver.</p>
+      <button type="button" class="reyes__btn" data-next>¿El qué?</button>
+    </section>
+
+    <!-- 3 -->
+    <section class="reyes__slide reyes__slide--dark is-gone" data-slide="2" aria-live="polite">
+      <p class="reyes__kicker">Felices Reyes.</p>
+      <div class="reyes__logo" aria-label="POYAGORDA.">
+        <span class="reyes__p-wrap">
+          <svg class="reyes__hat reyes__hat--logo" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M8 70 L14 22 L36 46 L48 14 L60 40 L72 14 L84 46 L106 22 L112 70 Z" fill="#f2c230" stroke="#b88618" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="14" cy="20" r="6" fill="#fff4d6" />
+            <circle cx="48" cy="12" r="6" fill="#fff4d6" />
+            <circle cx="72" cy="12" r="6" fill="#fff4d6" />
+            <circle cx="106" cy="20" r="6" fill="#fff4d6" />
+            <circle cx="36" cy="60" r="6" fill="#d62839" />
+            <path d="M60 50 L68 60 L60 70 L52 60 Z" fill="#2b5fd9" />
+            <circle cx="84" cy="60" r="6" fill="#1f9e5a" />
+          </svg>
+          POYAGORDA<span class="reyes__dot"></span>
+        </span>
+      </div>
+      <p class="reyes__motto">Marketing con huevos.</p>
+      <p class="reyes__text">Ni oro, ni incienso, ni mirra.<br />Una agencia de marketing.</p>
+      <p class="reyes__text">
+        Hacemos que la gente se fije en lo que importa.<br />Como acabas de hacer tú con una espalda en mitad de la calle.
+      </p>
+      <button type="button" class="reyes__btn reyes__btn--yellow" data-next>Venga, contadme</button>
+    </section>
+
+    <!-- 4: el correo, aquí mismo. Sin las preguntas de la web. -->
+    <section class="reyes__slide reyes__slide--dark reyes__slide--form is-gone" data-slide="3" aria-live="polite">
+      <div class="reyes__form-wrap" data-form-wrap>
+        <h2 class="reyes__title reyes__title--sm">
+          Los Reyes te han dejado carbón.<br /><span class="reyes__y">Nosotros, algo mejor.</span>
+        </h2>
+        <p class="reyes__text">Dos o tres veces por semana, historias que no vamos a publicar en ningún sitio.</p>
+        <p class="reyes__text">Y no, no son <strong>calcetines</strong>.</p>
+        <form class="reyes__form" data-reyes-form novalidate data-consent-version={CONSENT_VERSION}>
+          <label class="sr-only" for="reyes-email">Tu email</label>
+          <input
+            id="reyes-email"
+            class="reyes__input"
+            type="email"
+            name="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="254"
+            enterkeyhint="send"
+            placeholder="Tu correo electrónico"
+          />
+          <div class="reyes__hp" aria-hidden="true">
+            <label>Web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <label class="reyes__check">
+            <input type="checkbox" name="consent" />
+            <span>Tengo 18 años o más, acepto la <a href="/privacidad" target="_blank">Política de Privacidad</a>{' '}y las{' '}<a href="/condiciones" target="_blank">Condiciones</a>, y quiero recibir la newsletter de POYAGORDA.</span>
+          </label>
+          <button type="submit" class="reyes__btn reyes__btn--yellow reyes__submit" data-reyes-submit>Quiero mi regalo</button>
+          <p class="reyes__status" data-reyes-status role="alert"></p>
+          <p class="reyes__note">Sin carbón, sin spam y sin calcetines. Dos o tres correos a la semana. Baja cuando quieras.</p>
+          <details class="reyes__legal">
+            <summary><span>Información legal y protección de datos.</span></summary>
+            <strong>Responsable:</strong>{' '}POYAGORDA (ver <a href="/aviso-legal" target="_blank">Aviso legal</a>).{' '}
+            <strong>Finalidad:</strong>{' '}enviarte la newsletter.{' '}
+            <strong>Legitimación:</strong>{' '}tu consentimiento.{' '}
+            <strong>Destinatarios:</strong>{' '}{newsletterProcessor.name}.{' '}
+            <strong>Derechos:</strong>{' '}en <a href={`mailto:${legal.email}`}>{legal.email}</a>. Más info en la <a href="/privacidad" target="_blank">Política de Privacidad</a>.
+          </details>
+        </form>
+      </div>
+
+      <div class="reyes__done" data-reyes-done hidden>
+        <p class="reyes__kicker">Hecho.</p>
+        <h2 class="reyes__title" data-done-title>Casi dentro.</h2>
+        <p class="reyes__text" data-done-text>
+          Te acabamos de mandar un correo. Ábrelo y confirma, o te quedas sin roscón. Mira en spam, que nos conocemos.
+        </p>
+        <p class="reyes__banner">Te vamos a alegrar la cuesta de enero <span aria-hidden="true">👑</span></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="reyes__nav">
+    <button type="button" class="reyes__arrow" data-prev aria-label="Anterior">&lsaquo;</button>
+    <div class="reyes__dots" aria-hidden="true">
+      <span class="is-active"></span><span></span><span></span><span></span>
+    </div>
+    <button type="button" class="reyes__arrow" data-next aria-label="Siguiente">&rsaquo;</button>
+  </div>
+</div>
+
+<style>
+  .reyes {
+    --granate: #2433b8;
+    --granate-2: #0d1561;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(120% 90% at 50% 0%, var(--granate), var(--granate-2));
+    color: var(--white);
+    transition: background 0.8s ease;
+    overflow: hidden;
+  }
+
+  .reyes[hidden] {
+    display: none;
+  }
+
+  .reyes:focus {
+    outline: none;
+  }
+
+  .reyes.is-dark {
+    background: radial-gradient(120% 90% at 50% 0%, #141a3a, var(--black));
+  }
+
+  .reyes__snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .reyes__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(14px + env(safe-area-inset-top, 0)) var(--gutter) 0;
+  }
+
+  .reyes__tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(243 242 236 / 0.65);
+  }
+
+  .reyes__skip {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(243 242 236 / 0.65);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .reyes__stage {
+    position: relative;
+    flex: 1;
+    display: grid;
+    overflow-y: auto;
+  }
+
+  .reyes__slide {
+    grid-area: 1 / 1;
+    align-self: center;
+    align-self: safe center;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100% - 2 * var(--gutter), 620px);
+    padding: 24px 0;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px) scale(0.98);
+    transition:
+      opacity 0.45s ease,
+      transform 0.6s var(--ease-out),
+      visibility 0s linear 0.45s;
+  }
+
+  /* Las pantallas que no se ven salen del flujo para no estirar el alto de las demás. */
+  .reyes__slide.is-gone {
+    display: none;
+  }
+
+  .reyes__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.5s ease 0.1s,
+      transform 0.7s var(--ease-out) 0.1s,
+      visibility 0s;
+  }
+
+  .reyes__hat {
+    width: 96px;
+    margin-bottom: 18px;
+    transform-origin: 20% 90%;
+    animation: hat 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hat {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  .reyes__kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(243 242 236 / 0.6);
+  }
+
+  .reyes__title {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 90%;
+    font-size: clamp(38px, 9vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .reyes__y {
+    color: var(--yellow);
+  }
+
+  .reyes__text {
+    max-width: 460px;
+    margin-top: 18px;
+    font-size: clamp(17px, 2.2vw, 20px);
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.88);
+  }
+
+  .reyes__text strong {
+    color: var(--white);
+    font-weight: 800;
+  }
+
+  .reyes__big {
+    margin-top: 26px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 95%;
+    font-size: clamp(24px, 5.4vw, 36px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .reyes__btn {
+    position: relative;
+    width: min(100%, 420px);
+    min-height: 54px;
+    margin-top: 32px;
+    padding: 0 22px;
+    border: 1px solid rgb(243 242 236 / 0.85);
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    font-stretch: 110%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .reyes__btn:hover {
+      background: var(--white);
+      color: var(--granate-2);
+      transform: translateY(-2px);
+    }
+  }
+
+  .reyes__btn--yellow {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  @media (hover: hover) {
+    .reyes__btn--yellow:hover {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--black);
+    }
+  }
+
+  /* Pegatina "¡Púlsame!" en los botones que pasan de pantalla, que hay mucho despistado. */
+  .reyes__slide .reyes__btn[data-next]::after {
+    content: '¡Púlsame!';
+    position: absolute;
+    top: -13px;
+    right: -8px;
+    padding: 4px 9px 5px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 900;
+    font-stretch: 100%;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+    transform: rotate(6deg);
+    animation: sticker 1.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .reyes__slide .reyes__btn--yellow[data-next]::after {
+    background: var(--white);
+  }
+
+  @keyframes sticker {
+    0%, 70%, 100% { transform: rotate(6deg) scale(1); }
+    78% { transform: rotate(-4deg) scale(1.12); }
+    86% { transform: rotate(9deg) scale(1.05); }
+    93% { transform: rotate(4deg) scale(1); }
+  }
+
+  .reyes__link {
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(243 242 236 / 0.55);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .reyes__logo {
+    margin-top: 34px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: clamp(40px, 11vw, 92px);
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
+
+  .reyes__p-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .reyes__hat--logo {
+    position: absolute;
+    left: -0.16em;
+    top: -0.66em;
+    width: 0.95em;
+    margin: 0;
+    transform-origin: 50% 100%;
+    animation: crown-logo 2.6s ease-in-out infinite;
+  }
+
+  @keyframes crown-logo {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(4deg) translateY(-0.04em); }
+  }
+
+  .reyes__dot {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    margin-left: 0.05em;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0.35em 0.06em rgb(249 222 49 / 0.45);
+  }
+
+  .reyes__motto {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(16px, 3.6vw, 22px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+
+  .reyes__nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 10px 0 calc(18px + env(safe-area-inset-bottom, 0));
+  }
+
+  .reyes__arrow {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .reyes__arrow[disabled] {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  .reyes__dots {
+    display: flex;
+    gap: 10px;
+  }
+
+  .reyes__dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(243 242 236 / 0.3);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .reyes__dots span.is-active {
+    background: var(--yellow);
+    transform: scale(1.25);
+  }
+
+  .reyes__title--first {
+    margin-top: 10px;
+  }
+
+  @media (max-height: 820px) {
+    [data-slide='0'] .reyes__title {
+      font-size: clamp(32px, 8.4vw, 56px);
+    }
+
+    [data-slide='0'] .reyes__text {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    [data-slide='0'] .reyes__big {
+      margin-top: 16px;
+    }
+
+    [data-slide='0'] .reyes__btn {
+      margin-top: 20px;
+    }
+  }
+
+  .reyes__title--sm {
+    font-size: clamp(30px, 7.4vw, 54px);
+  }
+
+  .reyes__slide--form {
+    padding-top: 8px;
+  }
+
+  .reyes__form-wrap,
+  .reyes__done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Pantalla final: nada que distraiga de ir al correo. */
+  .reyes.is-finished .reyes__skip,
+  .reyes.is-finished .reyes__nav {
+    visibility: hidden;
+  }
+
+  /* Rótulo amarillo de la pantalla final: parece la barra de antes, pero no se puede pulsar. */
+  .reyes__banner {
+    display: block;
+    width: min(100%, 420px);
+    min-height: 54px;
+    margin-top: 32px;
+    padding: 10px 22px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-size: clamp(12px, 3.4vw, 14px);
+    font-weight: 800;
+    font-stretch: 100%;
+    letter-spacing: 0.05em;
+    line-height: 34px;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @media (max-width: 520px) {
+    .reyes__banner {
+      white-space: normal;
+      line-height: 1.35;
+      padding: 12px 16px;
+    }
+  }
+
+  .reyes__banner span {
+    margin-left: 4px;
+    font-size: 1.25em;
+    letter-spacing: 0;
+    vertical-align: -0.1em;
+  }
+
+  .reyes__done[hidden],
+  .reyes__form-wrap[hidden] {
+    display: none;
+  }
+
+  .reyes__form {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 440px);
+    margin-top: 22px;
+    text-align: left;
+  }
+
+  .reyes__input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid rgb(243 242 236 / 0.35);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    caret-color: var(--yellow);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .reyes__input:focus {
+    border-color: var(--yellow);
+  }
+
+  .reyes__input::placeholder {
+    color: rgb(243 242 236 / 0.4);
+  }
+
+  .reyes__check {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: start;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.85);
+    cursor: pointer;
+  }
+
+  .reyes__check input {
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--yellow);
+  }
+
+  .reyes__check.is-wrong {
+    animation: reyes-shake 0.4s ease;
+    color: var(--yellow);
+  }
+
+  @keyframes reyes-shake {
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+
+  .reyes__check a,
+  .reyes__legal a {
+    color: var(--yellow);
+  }
+
+  .reyes__submit {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .reyes__submit[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .reyes__status {
+    min-height: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--yellow);
+  }
+
+  .reyes__status:empty {
+    display: none;
+  }
+
+  .reyes__note {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgb(243 242 236 / 0.85);
+    text-align: center;
+  }
+
+  .reyes__slide--form .reyes__text {
+    margin-top: 14px;
+  }
+
+  .reyes__slide--form .reyes__text + .reyes__text {
+    margin-top: 10px;
+  }
+
+  .reyes__slide--form .reyes__text strong {
+    color: var(--white);
+  }
+
+  .reyes__legal {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: rgb(243 242 236 / 0.55);
+    text-align: center;
+  }
+
+  .reyes__legal summary {
+    display: inline-block;
+    min-height: 32px;
+    padding: 6px 4px;
+    font-size: 12.5px;
+    color: rgb(243 242 236 / 0.85);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .reyes__legal summary span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .reyes__legal summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .reyes__legal[open] summary {
+    margin-bottom: 4px;
+  }
+
+  .reyes__legal strong {
+    color: rgb(243 242 236 / 0.65);
+    font-weight: 600;
+  }
+
+  .reyes__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Móviles: la pantalla del formulario, más compacta para que quepa lo importante. */
+  @media (max-height: 820px) {
+    .reyes__slide--form .reyes__kicker {
+      display: none;
+    }
+
+    .reyes__slide--form .reyes__title--sm {
+      margin-top: 0;
+      font-size: clamp(26px, 6.8vw, 44px);
+    }
+
+    .reyes__slide--form .reyes__text {
+      margin-top: 12px;
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+
+    .reyes__slide--form .reyes__form {
+      margin-top: 14px;
+      gap: 9px;
+    }
+
+    .reyes__slide--form .reyes__text {
+      margin-top: 10px;
+    }
+
+    .reyes__slide--form .reyes__text + .reyes__text {
+      margin-top: 6px;
+    }
+
+    .reyes__legal summary {
+      min-height: 0;
+      padding: 2px 4px;
+    }
+
+    .reyes__slide--form .reyes__input {
+      height: 50px;
+    }
+
+    .reyes__slide--form .reyes__submit {
+      min-height: 50px;
+    }
+
+    /* En móvil ya está "Saltar" arriba: el enlace de abajo sobra y empuja el formulario. */
+    .reyes__slide--form .reyes__form-wrap > .reyes__link {
+      display: none;
+    }
+
+    .reyes__slide--form .reyes__note {
+      margin-top: -2px;
+    }
+  }
+
+  @media (max-height: 640px) {
+    .reyes__hat:not(.reyes__hat--logo) {
+      width: 64px;
+      margin-bottom: 8px;
+    }
+
+    .reyes__btn {
+      margin-top: 22px;
+    }
+  }
+
+  /* Móviles muy pequeños (320 × 568 y similares): todo más compacto para que quepa sin scroll. */
+  @media (max-height: 620px) {
+    .reyes__top {
+      padding-top: calc(8px + env(safe-area-inset-top, 0));
+    }
+
+    .reyes__slide {
+      padding: 10px 0;
+    }
+
+    .reyes__kicker {
+      font-size: 10.5px;
+    }
+
+    .reyes__title {
+      margin-top: 8px;
+      font-size: 30px;
+    }
+
+    [data-slide='0'] .reyes__title {
+      font-size: 30px;
+    }
+
+    .reyes__text,
+    [data-slide='0'] .reyes__text {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.38;
+    }
+
+    .reyes__big,
+    [data-slide='0'] .reyes__big {
+      margin-top: 12px;
+      font-size: 20px;
+    }
+
+    .reyes__btn,
+    [data-slide='0'] .reyes__btn {
+      min-height: 46px;
+      margin-top: 16px;
+    }
+
+    .reyes__logo {
+      margin-top: 22px;
+    }
+
+    .reyes__nav {
+      padding: 4px 0 calc(8px + env(safe-area-inset-bottom, 0));
+    }
+
+    .reyes__slide--form .reyes__text {
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reyes__slide .reyes__btn[data-next]::after {
+      animation: none;
+    }
+
+    .reyes__hat {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { track } from '../scripts/consent';
+  import { EMAIL_RE, TYPO_DOMAINS, BAD_EMAIL } from '../scripts/gate';
+
+  const root = document.querySelector<HTMLElement>('[data-reyes]');
+  if (root) {
+    const params = new URLSearchParams(location.search);
+    // Se abre en /reyes (la página del QR) o con ?desde=reyes, mientras la campaña esté activa.
+    const fromShirt = root.dataset.active === 'true' && params.get('desde') === 'reyes';
+    const shouldOpen = root.dataset.open === 'true' || fromShirt;
+
+    if (shouldOpen) {
+      // Marca el origen para que la terminal lo sepa y lo envíe con el email.
+      document.documentElement.dataset.origen = 'reyes';
+
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('.reyes__dots span'));
+      const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+      const navNext = root.querySelector<HTMLButtonElement>('.reyes__nav [data-next]')!;
+      let current = 0;
+      // Solo movemos el foco a los botones si el visitante usa el teclado (sin marcos raros al tocar).
+      let keyboard = false;
+      document.addEventListener('keydown', () => (keyboard = true));
+      document.addEventListener('pointerdown', () => (keyboard = false));
+
+      const stage = root.querySelector<HTMLElement>('.reyes__stage')!;
+      // Tras apuntarse no se puede navegar: que se vayan al correo, sin distracciones.
+      let finished = false;
+      const show = (i: number) => {
+        if (finished) return;
+        const prevIdx = current;
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        stage.scrollTop = 0;
+        const next = slides[current];
+        if (next.classList.contains('is-gone')) {
+          next.classList.remove('is-gone');
+          void next.offsetWidth; // para que se vea la animación de entrada
+        }
+        slides.forEach((s, k) => s.classList.toggle('is-active', k === current));
+        if (prevIdx !== current) {
+          const prev = slides[prevIdx];
+          setTimeout(() => {
+            if (!prev.classList.contains('is-active')) prev.classList.add('is-gone');
+          }, 460);
+        }
+        dots.forEach((d, k) => d.classList.toggle('is-active', k === current));
+        root.classList.toggle('is-dark', current >= 2);
+        prev.disabled = current === 0;
+        navNext.disabled = current === slides.length - 1;
+        if (keyboard) slides[current].querySelector<HTMLButtonElement>('.reyes__btn')?.focus({ preventScroll: true });
+        track('reyes_paso', { paso: current + 1 });
+      };
+
+      // "Saltar" cierra la experiencia y deja ver la web normal, que está debajo.
+      const close = () => {
+        root.hidden = true;
+        document.documentElement.style.overflow = '';
+        stars.stop();
+      };
+
+      // Formulario de la cuarta pantalla
+      const openedAt = performance.now();
+      const form = root.querySelector<HTMLFormElement>('[data-reyes-form]')!;
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+      const box = form.querySelector<HTMLInputElement>('input[name="consent"]')!;
+      const boxLabel = box.closest('label')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-reyes-submit]')!;
+      const status = form.querySelector<HTMLElement>('[data-reyes-status]')!;
+      let bad = 0;
+      box.addEventListener('change', () => boxLabel.classList.remove('is-wrong'));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        status.textContent = '';
+        const email = emailInput.value.trim().toLowerCase();
+        if (!EMAIL_RE.test(email) || email.length > 254) {
+          status.textContent = BAD_EMAIL[Math.min(bad++, BAD_EMAIL.length - 1)];
+          emailInput.focus();
+          return;
+        }
+        const [user, domain] = email.split('@');
+        if (TYPO_DOMAINS[domain]) {
+          emailInput.value = `${user}@${TYPO_DOMAINS[domain]}`;
+          status.textContent = `¿${domain}? Querrás decir ${TYPO_DOMAINS[domain]}, figura. Te lo he corregido. Dale otra vez.`;
+          emailInput.focus();
+          return;
+        }
+        if (!box.checked) {
+          boxLabel.classList.remove('is-wrong');
+          void boxLabel.offsetWidth;
+          boxLabel.classList.add('is-wrong');
+          status.textContent = 'Sin marcar la casilla no hay regalo. Es la ley, no nos mires así.';
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = 'Cargando el camello...';
+        let res: Response | null = null;
+        let data: { ok?: boolean; status?: string } = {};
+        try {
+          res = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              name: '',
+              answers: { origen: 'reyes' },
+              consent: true,
+              consentVersion: form.dataset.consentVersion || '',
+              website: (form.querySelector<HTMLInputElement>('input[name="website"]')?.value || '').trim(),
+              elapsed: Math.round(performance.now() - openedAt),
+            }),
+          });
+          data = await res.json().catch(() => ({}));
+        } catch {
+          res = null;
+        }
+        if (res?.ok && data.ok) {
+          track('subscribe', { status: data.status || 'subscribed', origen: 'reyes' });
+          const done = root.querySelector<HTMLElement>('[data-reyes-done]')!;
+          if (data.status === 'exists') {
+            done.querySelector('[data-done-title]')!.textContent = 'Ya estabas dentro.';
+            done.querySelector('[data-done-text]')!.textContent =
+              'Este email ya estaba en la lista, pesado. Si no te llega nada, mira en spam.';
+          } else if (data.status !== 'pending') {
+            done.querySelector('[data-done-title]')!.textContent = 'Estás dentro.';
+            done.querySelector('[data-done-text]')!.textContent =
+              'Mejor regalo que el de los Reyes. Ni una palabra a nadie.';
+          }
+          root.querySelector<HTMLElement>('[data-form-wrap]')!.hidden = true;
+          done.hidden = false;
+          finished = true;
+          root.classList.add('is-finished');
+          return;
+        }
+        track('subscribe_error', { code: res?.status ?? 0, origen: 'reyes' });
+        status.textContent =
+          res?.status === 429
+            ? 'Para el carro. Demasiados intentos. Vuelve en un rato.'
+            : res?.status === 400
+              ? 'Algo no cuadra. Revisa el email y dale otra vez.'
+              : 'Se nos ha roto algo. No es culpa tuya (esta vez). Dale otra vez.';
+        submit.disabled = false;
+        submit.textContent = 'Quiero mi regalo';
+      });
+
+      root.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => show(current + 1)));
+      prev.addEventListener('click', () => show(current - 1));
+      root.querySelectorAll('[data-reyes-close]').forEach((b) => b.addEventListener('click', close));
+      document.addEventListener('keydown', (e) => {
+        if (root.hidden) return;
+        const t = e.target as HTMLElement;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight') show(current + 1);
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'Escape' && !finished) close();
+      });
+
+      // Deslizar con el dedo
+      let x0: number | null = null;
+      root.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+      root.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 60) show(current + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+
+      // Cielo: estrellas que titilan y, de vez en cuando, una estrella fugaz (la de Oriente).
+      const stars = (() => {
+        const canvas = root.querySelector<HTMLCanvasElement>('[data-stars]')!;
+        const ctx = canvas.getContext('2d');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let raf = 0;
+        let dots: { x: number; y: number; r: number; p: number; v: number }[] = [];
+        let shooter: { x: number; y: number; vx: number; vy: number; life: number } | null = null;
+        let nextShot = 1800;
+        const resize = () => {
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = innerWidth * dpr;
+          canvas.height = innerHeight * dpr;
+          ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const n = Math.round(Math.min(140, (innerWidth * innerHeight) / 8000));
+          dots = Array.from({ length: n }, () => ({
+            x: Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            r: 0.5 + Math.random() * 1.6,
+            p: Math.random() * Math.PI * 2,
+            v: 0.6 + Math.random() * 1.8,
+          }));
+        };
+        const sparkle = (x: number, y: number, r: number, a: number) => {
+          ctx!.globalAlpha = a;
+          ctx!.beginPath();
+          ctx!.moveTo(x, y - r * 3);
+          ctx!.lineTo(x + r * 0.6, y - r * 0.6);
+          ctx!.lineTo(x + r * 3, y);
+          ctx!.lineTo(x + r * 0.6, y + r * 0.6);
+          ctx!.lineTo(x, y + r * 3);
+          ctx!.lineTo(x - r * 0.6, y + r * 0.6);
+          ctx!.lineTo(x - r * 3, y);
+          ctx!.lineTo(x - r * 0.6, y - r * 0.6);
+          ctx!.closePath();
+          ctx!.fill();
+        };
+        let last = 0;
+        const tick = (t: number) => {
+          if (!ctx) return;
+          const dt = last ? t - last : 16;
+          last = t;
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          ctx.fillStyle = '#f3f2ec';
+          for (const d of dots) {
+            const a = 0.25 + 0.75 * Math.abs(Math.sin(t / 1000 * d.v + d.p));
+            if (d.r > 1.6) sparkle(d.x, d.y, d.r * 0.9, a);
+            else {
+              ctx.globalAlpha = a;
+              ctx.beginPath();
+              ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          nextShot -= dt;
+          if (!shooter && nextShot <= 0) {
+            shooter = { x: Math.random() * innerWidth * 0.6, y: Math.random() * innerHeight * 0.25, vx: 9 + Math.random() * 4, vy: 3 + Math.random() * 2, life: 1 };
+            nextShot = 3500 + Math.random() * 4000;
+          }
+          if (shooter) {
+            const s = shooter;
+            const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 14, s.y - s.vy * 14);
+            g.addColorStop(0, 'rgba(249,222,49,0.95)');
+            g.addColorStop(1, 'rgba(249,222,49,0)');
+            ctx.globalAlpha = s.life;
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s.x - s.vx * 14, s.y - s.vy * 14);
+            ctx.stroke();
+            ctx.fillStyle = '#fff7c2';
+            sparkle(s.x, s.y, 1.8, s.life);
+            ctx.fillStyle = '#f3f2ec';
+            s.x += s.vx;
+            s.y += s.vy;
+            s.life -= 0.012;
+            if (s.life <= 0 || s.x > innerWidth + 60 || s.y > innerHeight + 60) shooter = null;
+          }
+          ctx.globalAlpha = 1;
+          raf = requestAnimationFrame(tick);
+        };
+        if (!reduce && ctx) {
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+          raf = requestAnimationFrame(tick);
+        }
+        return { stop: () => cancelAnimationFrame(raf) };
+      })();
+
+      root.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      show(0);
+      root.focus({ preventScroll: true });
+      track('reyes_abre', { via: fromShirt ? 'parametro' : 'qr' });
+    }
+  }
+</script>

@@ -1,0 +1,18 @@
+---
+/**
+ * Página del QR de la sudadera de Reyes: la web normal con Baltasar delante.
+ * No se indexa (la canónica es la portada) para no duplicar contenido.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Spotlight from '../components/Spotlight.astro';
+import Gate from '../components/Gate.astro';
+import Reyes from '../components/Reyes.astro';
+---
+
+<Base home noindex canonicalPath="/" title="POYAGORDA. Los Reyes Magos te han dejado algo." description="Y no son calcetines.">
+  <Hero />
+  <Spotlight />
+  <Gate />
+  <Reyes open />
+</Base>

@@ -253,9 +253,20 @@ En Vercel, un dominio redirige al otro (con la ruta incluida, así que `/navidad
 
 ## 12. Correo de bienvenida de las sudaderas (desde el 8/12/2026)
 
-- Al confirmar el correo, quien se apunta desde `/navidad` (Papá Noel) recibe un segundo correo: asunto **"Con lo tranquilo que ibas por la calle..."**, titular "Te vamos a confesar una cosa." y el texto del cliente ("Cuando decidimos salir a la calle con un código QR en la espalda…"), firmado "Nos leemos pronto. / POYAGORDA. / Marketing con huevos." y con la PD del culo.
+- Al confirmar el correo, quien se apunta desde `/navidad` (Papá Noel) o `/reyes` (Baltasar) recibe un segundo correo: asunto **"Con lo tranquilo que ibas por la calle..."**, titular "Te vamos a confesar una cosa." y el texto del cliente ("Cuando decidimos salir a la calle con un código QR en la espalda…"), firmado "Nos leemos pronto. / POYAGORDA. / Marketing con huevos." y con la PD del culo.
 - Archivo: `emails/bienvenida-sudadera.html`. Lo envía la propia web por la API de Brevo (no hay que configurar nada en Brevo). Solo a contactos nuevos: si alguien confirma dos veces, no se repite.
 - Las respuestas llegan a `cuentanos@poyagorda.com` (BREVO_REPLY_TO).
 - Quien se apunta desde la web normal no lo recibe (el texto habla de la sudadera).
 - Origen: `sudadera` (Papá Noel). Quien escanea la sudadera negra llega a la web normal y no lo recibe.
+
+## 13. Campaña de Reyes: sudadera azul con QR (desde el 17/12/2026)
+
+- Sudadera azul: "Los Reyes Magos me han dejado algo para ti. [QR] Y no son calcetines."
+- **El QR apunta a `https://poyagorda.com/reyes`** (`brand/qr-reyes-negro.png`, `qr-reyes-negro-transparente.png`, `qr-reyes-blanco-transparente.png` y `qr-reyes.svg`).
+- `/reyes` muestra la web normal con Baltasar delante (`src/components/Reyes.astro` y `Baltasar.astro`), sobre cielo azul con estrellas y estrella fugaz. "Saltar" lo cierra y deja ver la web.
+- Baltasar asomado al borde como Papá Noel: corona que bota y brilla, pendiente, sigue el dedo con los ojos, niega con el índice y lanza un carbón al aire. Al tocarlo: se cabrea y tira carbón contra la pantalla, que se agrieta ("¡Carbón para ti, gilipollas!"); se descojona y la corona sale volando con regalos y monedas; o se esconde ("¡Estaba aparcando el camello!").
+- Pantallas: 1 "¿Tú otra vez?" … "Lo tuyo es carbón. Del bueno." / 2 "Bueno, vale." Melchor y los calcetines, Gaspar y el pijama / 3 logo con corona, "Ni oro, ni incienso, ni mirra. Una agencia de marketing." / 4 "Los Reyes te han dejado carbón. Nosotros, algo mejor." con el formulario ("Quiero mi regalo"). Final: "Casi dentro." y rótulo no pulsable "Te vamos a alegrar la cuesta de enero 👑".
+- Las altas van con origen `reyes` y reciben también la bienvenida de la sudadera. Si alguien pasa a la terminal desde `/reyes`, la intro es "Vaya. Otro que pasa de los Reyes Magos."
+- No se indexa (canónica a la portada). Al acabar: `reyes.activa = false` en `src/config/site.ts`.
+- Analítica: `reyes_abre`, `reyes_paso`, `reyes_baltasar` y `subscribe` con `origen: reyes`.
 

@@ -53,3 +53,13 @@ export const navidad = {
   activa: true,
   url: 'https://poyagorda.com/navidad',
 };
+
+/**
+ * Campaña de Reyes (sudadera azul con QR: "Los Reyes Magos me han dejado algo para ti").
+ * El QR apunta a https://poyagorda.com/reyes: Baltasar delante de la web. También se abre con
+ * ?desde=reyes. Al acabar la campaña, pon activa: false y /reyes mostrará la web normal.
+ */
+export const reyes = {
+  activa: true,
+  url: 'https://poyagorda.com/reyes',
+};
