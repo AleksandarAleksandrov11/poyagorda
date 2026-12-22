@@ -10,5 +10,6 @@ Remitente `POYAGORDA <marketing@poyagorda.com>`, responder a `cuentanos@poyagord
 | Sáb 19/12/2026 | `newsletter-04-aeropuerto.html` | No como en el aeropuerto porque es muy caro | Una persona cercana se iba a Venecia. Y se llevó un bocadillo de casa. |
 | Mar 22/12/2026 | `newsletter-05-sitios-de-mierda.html` | He estado en sitios de mierda | Y estoy deseando volver. |
 | Jue 24/12/2026 | `newsletter-06-preocuparse.html` | ¿Desde cuándo preocuparse por alguien es raro? | Recién cenado y duchado. Me meto en Instagram y veo un estado. |
+| Sáb 26/12/2026 | `newsletter-07-carmen.html` | Siempre me acordaré de Carmen | Hoy estaba trabajando. Para los que no lo sepáis, soy repartidor de Amazon. |
 
-`newsletter-01-se-bueno.html` ("Sé bueno, y que le den al resto") está fuera del calendario: si no se ha enviado, encaja el sábado 26/12.
+`newsletter-01-se-bueno.html` ("Sé bueno, y que le den al resto") está fuera del calendario: si no se ha enviado, encaja el martes 29/12.
